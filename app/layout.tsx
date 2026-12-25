@@ -20,6 +20,9 @@ const InterSans = Inter({
 export const metadata: Metadata = {
     title: "Branchy",
     description: "a website for .ftgs' projects",
+    icons: {
+        icon: "/favicon.png",
+    },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
