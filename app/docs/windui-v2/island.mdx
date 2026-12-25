@@ -1,0 +1,434 @@
+export const metadata = {
+    icon: "island",
+    title: "Island",
+    description:
+        "An interactive pill-shaped screen cutout that expands to display live alerts",
+};
+
+import { Preview } from "@/components/Preview";
+import { Image } from "@/components/Image";
+import { Video } from "@/components/Video";
+import Window from "@/components/windui/Window";
+import Space from "@/components/Space";
+import Table from "@/components/Table";
+import Accordion from "@/components/Accordion";
+import SmallDesc from "@/components/SmallDesc";
+import Badge from "@/components/Badge";
+import Tabs, { Tab } from "@/components/Tabs";
+
+<Image src="/previews/island/preview.png" className="max-w-150" />
+
+<Space />
+
+<div className="flex flex-row items-center justify-start gap-3">
+    # Island
+    <Badge color="var(--red)" className="">
+        <span className="text-white!">Beta</span>
+    </Badge>
+</div>
+
+An interactive pill-shaped screen cutout that expands to display live alerts
+
+{/* prettier-ignore */}
+<span className="text-[color-mix(in_oklab,var(--red),var(--foreground)_8%)] font-medium">This element and this page is unfinished and will be further developed later</span>
+<Space />
+
+<Tabs>
+    <Tab label="Short">
+```luau
+local ExampleActivity
+ExampleActivity = WindUI.Island:Activity({
+    SmallIcon = "solar:notebook-minimalistic-bold",
+    SmallIconColor = "Red",
+    SmallTitle = "Activity",
+    SmallTitleColor = "Red",
+    SmallRightTitle = "Example",
+    SmallRightTitleColor = "Red",
+    SmallLeftIcon = "solar:notebook-minimalistic-bold",
+    SmallLeftIconColor = "Red",
+})
+```
+    </Tab>
+    <Tab label="Full">
+```luau
+local ExampleActivity
+ExampleActivity = WindUI.Island:Activity({
+    SmallTitle = "Example",
+    SmallTitleColor = "Blue",
+    
+    SmallRightTitle = "Example",
+    SmallRightTitleColor = "Blue",
+    
+    SmallLeftIcon = "sfsymbols:tramFill",
+    SmallLeftIconColor = "Blue",
+    SmallLeftIconSize = 22,
+    
+    OpenBigOnHold = true,
+    
+    BigLeft = {
+        WindUI.Island.Templates:Title({
+            Title = "Blue Example",
+            TitlePaddingX = 21,
+            TitleSize = 24,
+            TitleWeight = "Medium",
+        }),
+    },
+    BigRight = {
+        WindUI.Island.Templates:Title({
+            Icon = "solar:verified-check-bold",
+            IconColor = "Blue",
+            HorizontalAlignment = "Right",
+        }),
+    },
+    BigFooter = {
+        WindUI.Island.Templates:Buttons({
+            Alignment = "Center",
+            Filled = true,
+            Actions = {
+                {
+                    Title = "Close",
+                    OnClick = function()
+                        ExampleActivity:HideBig()
+                    end,
+                },
+                {
+                    Title = "Just button",
+                    AccentColor = "Blue",
+                    OnClick = function() print("clicked just button") end,
+                },
+            },
+        }),
+    },
+    
+    OnClick = function(self)
+        self:Hide(true)
+    end,
+})
+```
+    </Tab>
+</Tabs>
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["ID", "string?", "--", "Identifier of Activity"],
+            ["SmallIcon", "string?", "nil", "--"],
+            ["SmallTitle", "string?", "nil", "--"],
+            ["SmallIconSize", "number?", "20", "--"],
+            ["SmallLeftTitle", "string?", "nil", "--"],
+            ["SmallLeftIcon", "string?", "nil", "--"],
+            ["SmallLeftIconSize", "number?", "20", "--"],
+            ["SmallRightTitle", "string?", "nil", "--"],
+            ["SmallRightIcon", "string?", "nil", "--"],
+            ["SmallRightIconSize", "number?", "20", "--"],
+            ["SmallIconColor", "string?", '"IslandSmallIcon"', "--"],
+            ["SmallTitleColor", "string?", '"IslandSmallTitle"', "--"],
+            ["SmallLeftIconColor", "string?", '"IslandSmallIcon"', "--"],
+            ["SmallLeftTitleColor", "string?", '"IslandSmallTitle"', "--"],
+            ["SmallRightIconColor", "string?", '"IslandSmallIcon"', "--"],
+            ["SmallRightTitleColor", "string?", '"IslandSmallTitle"', "--"],
+            ["BigLeft", "{ GuiObject }?", "nil", "Content of BigLeft Frame"],
+            ["BigRight", "{ GuiObject }?", "nil", "Content of BigRight Frame"],
+            [
+                "BigFooter",
+                "{ GuiObject }?",
+                "nil",
+                "Content of BigFooter Frame",
+            ],
+            [
+                "BigSize",
+                "Vector2?",
+                "Vector2.new(320, 66)",
+                "Size of opened island",
+            ],
+            ["OpenBigOnHold", "boolean?", "false", "Opens a big frame on hold"],
+        ]}
+    />
+</Accordion>
+
+<Space />
+
+## Structure
+
+<Space />
+
+<Image
+    src="/previews/island/smallisland-dark.png"
+    className="hidden dark:flex max-w-150 flex-row items-center justify-center"
+/>
+<Image
+    src="/previews/island/smallisland-light.png"
+    className="flex dark:hidden max-w-150 flex-row items-center justify-center"
+/>
+<SmallDesc className="max-w-150">Island Structure</SmallDesc>
+
+<Space />
+
+<Image
+    src="/previews/island/bigisland.png"
+    className="flex flex-row items-center justify-center max-w-150"
+/>
+<SmallDesc className="max-w-150">Opened Island Structure (Big)</SmallDesc>
+
+<Space />
+
+## Preview of island
+
+[Window](./window) element can automatically create activities to open/close window
+
+<Space />
+
+<Video src="/previews/island/islandpreview.mov" className="max-w-150!" />
+<SmallDesc className="max-w-150">Opening a `BigFrame` with **Hold**</SmallDesc>
+<Space />
+<Video src="/previews/island/islandpreview2.mov" className="max-w-150!" />
+<SmallDesc className="max-w-150">Opening a window with **Click**</SmallDesc>
+
+<Space />
+
+## Examples
+
+<Accordion title={<h3>Timer</h3>}>
+    <Space />
+    ```luau
+    local function CreateTimer(Time) 
+        local AddTime = os.time() + Time
+
+        local IsPaused = false
+        local PausedRemaining = 0
+
+        local TimeActivity
+        local BigTitleLabel
+        local BigTimerLabel
+
+        local TimerConn
+
+        local function FormatTimer(Seconds: number)
+            local Remaining = math.max(0, Seconds)
+            local Minutes = math.floor(Remaining / 60)
+            local SecondsLeft = Remaining % 60
+
+            return string.format("%02d:%02d", Minutes, SecondsLeft)
+        end
+
+        local function GetRemaining()
+            if IsPaused then
+                return PausedRemaining
+            end
+            return math.max(0, AddTime - os.time())
+        end
+
+        local function UpdateTimer()
+            local Remaining = GetRemaining()
+            local TimerText = FormatTimer(Remaining)
+
+            TimeActivity.SmallRightTitle = TimerText
+            TimeActivity.SmallTitle = TimerText
+
+            if TimeActivity.SmallRightTitleObject then
+                TimeActivity.SmallRightTitleObject.Text = TimerText
+            end
+            if TimeActivity.SmallTitleObject then
+                TimeActivity.SmallTitleObject.Text = TimerText
+            end
+            if BigTimerLabel then
+                BigTimerLabel.Text = TimerText
+            end
+
+            if TimerText == "00:00" and not IsPaused then
+                task.spawn(function()
+                    task.wait(1)
+
+                    if not TimeActivity.Hidden then
+                        TimeActivity:Hide(true)
+                    end
+                end)
+            end
+        end
+
+        TimeActivity = WindUI.Island:Activity({
+            SmallIcon = "sfsymbols:alarmFill",
+            SmallIconSize = 22,
+            SmallIconColor = "Orange",
+
+            SmallTitle = "00:00",
+            SmallTitleColor = "Orange",
+
+            SmallRightTitle = "00:00",
+            SmallRightTitleColor = "Orange",
+
+            SmallLeftIcon = "sfsymbols:alarmFill",
+            SmallLeftIconColor = "Orange",
+            SmallLeftIconSize = 22,
+
+            --big
+
+            OpenBigOnHold = true,
+
+            BigSize = Vector2.new(320, 66),
+            BigRight = {
+                WindUI.Island.Templates:Title({
+                    Title = "Timer",
+                    Content = "00:00",
+
+                    TitleColor = "Orange",
+                    ContentColor = "Orange",
+
+                    TitleDirection = "Horizontal",
+
+                    TitleSize = 15,
+                    TitleWeight = "Medium",
+
+                    ContentSize = 66 - 12 - 12,
+                    ContentWeight = "Regular",
+
+                    HorizontalAlignment = "Right",
+                    VerticalAlignment = "Bottom",
+
+                    TitlePaddingX = 18,
+
+                    OnFrame = function(Frame)
+                        BigTitleLabel = Frame.Title.Title
+                        BigTimerLabel = Frame.Title.Content
+                    end,
+                }),
+            },
+            BigLeft = {
+                WindUI.Island.Templates:Buttons({
+                    Alignment = "Left",
+                    Actions = {
+                        {
+                            Icon = "sfsymbols:pauseFill",
+                            AccentColor = "OrangeHalf2Transparent",
+                            IconColor = "Orange",
+                            IconSize = 31,
+
+                            OnClick = function(SelfButton)
+                                IsPaused = not IsPaused
+
+                                if IsPaused then
+                                    PausedRemaining = math.max(0, AddTime - os.time())
+
+                                    if BigTitleLabel then
+                                        BigTitleLabel.Text = "Paused"
+                                    end
+                                else
+                                    AddTime = os.time() + PausedRemaining
+                                    if BigTitleLabel then
+                                        BigTitleLabel.Text = "Timer"
+                                    end
+                                end
+
+                                SelfButton:SetIcon(
+                                    not IsPaused and "sfsymbols:pauseFill" or "sfsymbols:playFill"
+                                )
+                            end,
+                        },
+                        {
+                            Icon = "sfsymbols:xmark",
+                            --AccentColor = "Island_Button",
+                            IconColor = "Foreground",
+                            IconSize = 28,
+                            OnClick = function()
+                                TimerConn:Disconnect()
+
+                                TimeActivity:Hide(true)
+                            end,
+                        },
+                    },
+                }),
+            },
+
+            OnClick = function()
+                --TimeActivity:Hide(true)
+                TimeActivity:ShowAsBig()
+            end,
+        })
+
+        UpdateTimer()
+        TimerConn = WindUI.Creator.Services.RunService.Heartbeat:Connect(function(DeltaTime: number)
+            task.wait(0.1)
+            UpdateTimer()
+        end)
+    end
+
+    -- usage
+    CreateTimer(10 * 60) -- 10 min
+    ```
+    <Space />
+
+</Accordion>
+
+<Accordion title={<h3>Title icon with actions</h3>}>
+    <Space />
+    <Video src="/previews/island/islandpreview3.mov" className="max-w-150" />
+    <Space />
+    ```luau
+    local function CreateExample() 
+        local ExampleActivity
+        ExampleActivity = WindUI.Island:Activity({
+            SmallTitle = "Example",
+            SmallTitleColor = "Blue",
+
+            SmallRightTitle = "Example",
+            SmallRightTitleColor = "Blue",
+
+            SmallLeftIcon = "sfsymbols:tramFill",
+            SmallLeftIconColor = "Blue",
+            SmallLeftIconSize = 22,
+
+            OpenBigOnHold = true,
+
+            --BigSize = Vector2.new(320, 66+),
+            BigLeft = {
+                WindUI.Island.Templates:Title({
+                    Title = "Blue Example",
+                    TitlePaddingX = 21,
+                    TitleSize = 24,
+                    TitleWeight = "Medium",
+                }),
+            },
+            BigRight = {
+                WindUI.Island.Templates:Title({
+                    Icon = "solar:verified-check-bold",
+                    IconColor = "Blue",
+                    HorizontalAlignment = "Right",
+                }),
+            },
+            BigFooter = {
+                WindUI.Island.Templates:Buttons({
+                    Alignment = "Center",
+                    Filled = true,
+                    Actions = {
+                        {
+                            Title = "Close",
+                            --AccentColor = "Button2",
+
+                            OnClick = function()
+                                ExampleActivity:HideBig()
+                            end,
+                        },
+                        {
+                            Title = "Just button",
+                            AccentColor = "Blue",
+
+                            OnClick = function() end,
+                        },
+                    },
+                }),
+            },
+
+            OnClick = function(self)
+                self:Hide(true)
+            end,
+        })
+    end
+
+    CreateExample()
+    ```
+
+</Accordion>

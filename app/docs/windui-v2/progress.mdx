@@ -1,0 +1,123 @@
+export const metadata = {
+    icon: "progress-indicator",
+    title: "Progress",
+    description: "Show progress across a configurable numeric range",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/progress/preview.png" className="max-w-150" />
+
+<Space />
+
+# Progress
+
+Show progress across a configurable numeric range
+
+<Space />
+
+```luau
+local Progress = Tab:Progress({
+    Title = "Download",
+    Content = "Downloading files...",
+    Value = 45,
+    Min = 0,
+    Max = 100,
+    Step = 1,
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon displayed with the progress element"],
+            ["Title", "string", '"Title"', "Title text"],
+            ["Content", "string?", "nil", "Additional description"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["IconSize", "number?", "20", "Icon size"],
+            ["TitleColor", "string?", '"ElementTitle"', "Title text color"],
+            ["ContentColor", "string?", '"ElementContent"', "Description text color"],
+            ["Value", "number", "50", "Current progress value"],
+            ["Min", "number", "0", "Minimum progress value"],
+            ["Max", "number", "100", "Maximum progress value"],
+            ["Thickness", "number?", "5", "Thickness of the progress indicator"],
+            ["Width", "UDim?", "UDim.new(0, 200)", "Width of the progress indicator"],
+            ["IsLabel", "boolean?", "true", "Whether to show a value label"],
+            ["AccentColor", "string?", '"SliderAccent"', "Progress indicator color"],
+            ["SecondaryColor", "string?", '"SliderSecondary"', "Unfilled track color"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Icon", "string?", "Icon displayed with the progress element"],
+            ["Title", "string", "Title text"],
+            ["Content", "string?", "Additional description"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["TitleColor", "string", "Title text color"],
+            ["ContentColor", "string", "Description text color"],
+            ["Value", "number", "Current progress value"],
+            ["Min", "number", "Minimum progress value"],
+            ["Max", "number", "Maximum progress value"],
+            ["Step", "number", "Increment between progress values"],
+            ["Thickness", "number", "Thickness of the progress indicator"],
+            ["Width", "UDim", "Width of the progress indicator"],
+            ["IsLabel", "boolean", "Whether a value label is shown"],
+            ["AccentColor", "string", "Progress indicator color"],
+            ["SecondaryColor", "string", "Unfilled track color"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Progress:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Progress:SetTitle("New progress title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Progress:SetContent("New progress content!")
+    ```
+    <Space />
+    #### Set Value
+    <Space />
+    ```luau
+    Progress:Set(60)
+    ```
+    <Space />
+    #### Set Minimum
+    <Space />
+    ```luau
+    Progress:SetMin(0)
+    ```
+    <Space />
+    #### Set Maximum
+    <Space />
+    ```luau
+    Progress:SetMax(100)
+    ```
+</Accordion>

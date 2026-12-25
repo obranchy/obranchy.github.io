@@ -1,0 +1,216 @@
+export const metadata = {
+    icon: "slider-horizontal-3",
+    title: "Slider",
+    description: "Adjust a numeric value within a configurable range",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/slider/preview.png" className="max-w-150" />
+
+<Space />
+
+# Slider
+
+Adjust a numeric value within a configurable range
+
+<Space />
+
+```luau
+local Slider = Tab:Slider({
+    Title = "Volume",
+    Value = 50,
+    Min = 0,
+    Max = 100,
+    Step = 1,
+    OnChange = function(Value)
+        print("Volume:", Value)
+    end,
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon displayed with the slider"],
+            ["Title", "string", '"Title"', "Title text"],
+            ["Content", "string?", "nil", "Additional description"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["IconSize", "number?", "20", "Icon size"],
+            ["TitleColor", "string?", '"ElementTitle"', "Title text color"],
+            ["ContentColor", "string?", '"ElementContent"', "Description text color"],
+            ["Flag", "string?", "nil", "Flag used to save and load the slider value"],
+            ["Value", "number", "50", "Initial slider value"],
+            ["Min", "number", "0", "Minimum slider value"],
+            ["Max", "number", "100", "Maximum slider value"],
+            ["Step", "number?", "1", "Increment between slider values"],
+            ["Thickness", "number?", "5", "Thickness of the slider bar"],
+            ["Width", "UDim?", "UDim.new(0, 200)", "Slider width"],
+            ["FullWidth", "boolean?", "false", "Whether the slider uses the full element width"],
+            ["IsLabel", "boolean?", "true", "Whether to show a value label"],
+            ["IsLabelOnBar", "boolean?", "false", "Whether the value label appears on the bar"],
+            ["IsTooltip", "boolean?", "false", "Whether to show a tooltip"],
+            ["IsTooltipOnBottom", "boolean?", "false", "Whether the tooltip appears below the slider"],
+            ["AutoSensitivity", "boolean?", "true", "Whether drag sensitivity is adjusted automatically"],
+            ["AccentColor", "string?", '"SliderAccent"', "Slider fill line color"],
+            ["SecondaryColor", "string?", '"SliderSecondary"', "Line color"],
+            ["BarColor", "string?", '"SliderBar"', "Slider bar color"],
+            ["LabelColor", "string?", '"Placeholder"', "Value label color"],
+            ["LabelOnBarColor", "string?", '"Black"', "Value label color when displayed on the bar"],
+            ["TooltipAccentColor", "string?", '"SliderAccent"', "Tooltip background color"],
+            ["TooltipTitleColor", "string?", '"Foreground"', "Tooltip text color"],
+            ["OnChange", "((Value: number) -> any)?", "nil", "Callback when the value changes"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["con", "string?", "Connection value"],
+            ["Title", "string", "Title text"],
+            ["Content", "string?", "Additional description"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["TitleColor", "string", "Title text color"],
+            ["ContentColor", "string", "Description text color"],
+            ["Value", "number", "Current slider value"],
+            ["Min", "number", "Minimum slider value"],
+            ["Max", "number", "Maximum slider value"],
+            ["Step", "number", "Increment between slider values"],
+            ["Thickness", "number?", "Thickness of the slider bar"],
+            ["Width", "UDim?", "Slider width"],
+            ["FullWidth", "boolean?", "Whether the slider uses the full available width"],
+            ["IsLabel", "boolean?", "Whether a value label is shown"],
+            ["IsLabelOnBar", "boolean", "Whether the value label appears on the bar"],
+            ["IsTooltip", "boolean", "Whether a tooltip is shown"],
+            ["IsTooltipOnBottom", "boolean", "Whether the tooltip appears below the slider"],
+            ["AutoSensitivity", "boolean", "Whether drag sensitivity is adjusted automatically"],
+            ["AccentColor", "string", "Slider fill color"],
+            ["SecondaryColor", "string", "Unfilled bar color"],
+            ["BarColor", "string", "Slider bar color"],
+            ["LabelColor", "string", "Value label color"],
+            ["LabelOnBarColor", "string", "Value label color when displayed on the bar"],
+            ["TooltipAccentColor", "string", "Tooltip background color"],
+            ["TooltipTitleColor", "string", "Tooltip text color"],
+            ["OnChange", "((Value: number) -> any)?", "Callback when the value changes"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Slider:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Slider:SetTitle("New slider title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Slider:SetContent("New slider content!")
+    ```
+    <Space />
+    #### Set Value
+    <Space />
+    ```luau
+    Slider:Set(60)
+    ```
+    <Space />
+    #### Set Minimum
+    <Space />
+    ```luau
+    Slider:SetMin(0)
+    ```
+    <Space />
+    #### Set Maximum
+    <Space />
+    ```luau
+    Slider:SetMax(100)
+    ```
+</Accordion>
+
+<Space />
+
+---
+
+<Space />
+
+## Examples
+
+<Accordion title={<h4>Full width</h4>}>
+    <Space/>
+
+    <Image src="/previews/slider/fullwidth.png" className="max-w-150" />
+
+    <Space/>
+
+    You can stretch the slider to fill the entire element
+
+    <Space/>
+
+    ```luau
+    local Slider = Tab:Slider({
+        Title = "",
+        Value = 50,
+        Min = 0,
+        Max = 100,
+        Step = 1,
+        AccentColor = "Yellow",
+        FullWidth = true,
+        OnChange = function(Value)
+            print("Volume:", Value)
+        end,
+    })
+    ```
+
+</Accordion>
+
+<Accordion title={<h4>Tooltip</h4>}>
+    <Space/>
+
+    <Image src="/previews/slider/tooltip.png" className="max-w-150" />
+
+    <Space/>
+
+    Show the current slider value in a tooltip while adjusting it
+
+    <Space/>
+
+    ```luau
+    local Slider = Tab:Slider({
+        Title = "Volume",
+        Value = 50,
+        Min = 0,
+        Max = 100,
+        Step = 1,
+        AccentColor = "Yellow",
+        IsTooltip = true,
+        IsTooltipOnBottom = true, -- optional
+        TooltipAccentColor = "Yellow",
+        TooltipTitleColor = "Black",
+        OnChange = function(Value)
+            print("Volume:", Value)
+        end,
+    })
+    ```
+
+</Accordion>

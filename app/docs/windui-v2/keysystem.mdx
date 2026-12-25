@@ -1,0 +1,165 @@
+export const metadata = {
+    icon: "key",
+    title: "Key System",
+    description: "Authorization popup",
+};
+
+import { Preview } from "@/components/Preview";
+import { Image } from "@/components/Image";
+import { Video } from "@/components/Video";
+import Keysystem from "@/components/windui/Keysystem";
+import Space from "@/components/Space";
+import Table from "@/components/Table";
+import Accordion from "@/components/Accordion";
+import SmallDesc from "@/components/SmallDesc";
+
+<Image src="/previews/keysystem/preview.png" className="max-w-150" />
+
+<Space />
+
+# Key System
+
+Authorization popup
+
+<Space />
+
+```luau
+-- some imports, etc
+
+-- key system
+
+local IsKeyValid = false
+
+WindUI:KeySystem({
+	Icon = "solar:notebook-minimalistic-bold",
+	Title = "WindUI V2",
+	Author = "Key system",
+	Body = "Note",
+	GetKey = "text-or-url-to-copy", --
+	Thumbnail = {
+		Enabled = true,
+		Image = WindUI:LoadImage("custom-image-url"),
+		Side = "Left" -- "Left" | "Right",
+		--Width = ... -- thumbnail width; default:   (KeySystem.Size.X / 2) - 22  |  (248)
+	},
+	OnKey = function(Key) -- Key: entered key
+
+        -- your function to check the code
+
+        -- example:
+		if Key == "1234" then
+			IsKeyValid = true
+
+			return true -- valid (closes keysystem popup)
+		end
+
+		return false --
+	end,
+})
+
+repeat
+	task.wait() -- waiting for valid
+until IsKeyValid == true
+
+-- all the rest of the code below
+-- it automatically waits for the correct key to be entered.
+```
+
+<Space />
+
+<Accordion title={<h4><span className="text-yellow-300">Yellow</span> key system example</h4>}>
+	```luau
+	local IsKeyValid = false
+
+    WindUI:KeySystem({
+    	Icon = "solar:bolt-bold",
+    	Title = "Another hub",
+    	Author = "Key system",
+    	Body = "Another hub is a ...",
+    	GetKey = "text-or-url-to-copy", --
+    	IconColor = "Yellow", -- icon color at the top
+    	ButtonAccentColor = "Yellow", -- `continue` button background color (it also changes the `input` border color on hover)
+    	ButtonTitleColor = "Black", -- `continue` button title color
+    	Size = Vector2.new(300, 220), -- custom size
+    	OnKey = function(Key) -- Key: entered key
+    		if Key == "1234" then
+    			IsKeyValid = true
+
+    			return true
+    		end
+
+    		return false
+    	end,
+    })
+
+    repeat
+    	task.wait()
+    until IsKeyValid == true
+    ```
+
+</Accordion>
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon of key system"],
+            ["Title", "string", "Key System", "Title of key system"],
+            ["Author", "string?", "nil", "Author name"],
+            ["Body", "string?", "nil", "Description of key system"],
+            ["GetKey", "string?", "nil", "Text or URL to copy for getting a key"],
+            ["Size", "Vector2?", "Vector2.new(540, 345)", "Size of key system popup"],
+            ["IsFlat", "boolean?", "false", "Whether flat mode is enabled"],
+            ["OnKey", "(Key: string) -> boolean", "nil", "Validates the entered key"],
+            ["Thumbnail", '{ Enabled: boolean, Image: string, Width: number?, Side: "Left" | "Right"? }?', "nil", "Thumbnail settings"],
+            ["IconSize", "number?", "22", "Icon size"],
+            ["ButtonAccentColor", "string?", "Red", "Continue button background color"],
+            ["ButtonTitleColor", "string?", "White", "Continue button title color"],
+            ["IconColor", "string?", "Red", "Icon color"],
+            ["Radius", "number?", "29", "Corner radius"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Icon", "string?", "Icon of key system"],
+            ["Title", "string", "Title of key system"],
+            ["Author", "string?", "Author name"],
+            ["Body", "string?", "Description of key system"],
+            ["GetKey", "string?", "Text or URL to copy for getting a key"],
+            ["Size", "Vector2", "Size of key system"],
+            ["IsFlat", "boolean?", "Whether flat mode is enabled"],
+            ["OnKey", "(Key: string) -> boolean", "Validates the entered key"],
+            ["Thumbnail", '{ Enabled: boolean, Image: string, Width: number, Side: "Left" | "Right" }?', "Thumbnail settings"],
+            ["ButtonAccentColor", "string", "Continue button background color"],
+            ["ButtonTitleColor", "string", "Continue button title color"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["Radius", "number", "Corner radius"],
+            ["Padding", "number", "Internal spacing"],
+            ["Closed", "boolean", "Whether the key system is closed"],
+        ]}
+
+    />
+
+</Accordion>
+
+<Space />
+
+### Previews
+
+<Space />
+
+<Image src="/previews/keysystem/preview2.png" className="max-w-150" />
+<SmallDesc className="max-w-150">Key system without `Thumbnail`</SmallDesc>
+<Space />
+<Video src="/previews/keysystem/usage.mov" className="max-w-150" />
+<SmallDesc className="max-w-150">Usage</SmallDesc>

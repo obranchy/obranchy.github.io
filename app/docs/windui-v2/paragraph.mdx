@@ -1,0 +1,92 @@
+export const metadata = {
+    icon: "text-square-filled",
+    title: "Paragraph",
+    description:
+        "Display a text element with a title, content, and optional icon",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/paragraph/preview.png" className="max-w-150" />
+
+<Space />
+
+# Paragraph
+
+Display a text element with a title, content, and optional icon
+
+<Space />
+
+```luau
+local Paragraph = Tab:Paragraph({
+    Title = "Information",
+    Content = "This is a paragraph element.",
+    Icon = "lucide:info",
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon displayed with the paragraph"],
+            ["Title", "string", '"Title"', "Title text"],
+            ["Content", "string?", "nil", "Paragraph content"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["IconSize", "number?", "20", "Icon size"],
+            ["TitleColor", "string?", '"ElementTitle"', "Title text color"],
+            ["ContentColor", "string?", '"ElementContent"', "Paragraph content color"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Icon", "string?", "Icon displayed with the paragraph"],
+            ["Title", "string", "Title text"],
+            ["Content", "string?", "Paragraph content"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["TitleColor", "string", "Title text color"],
+            ["ContentColor", "string", "Paragraph content color"],
+            ["Radius", "number", "Corner radius"],
+            ["Holder", "Frame", "Container frame"],
+            ["Frame", "ImageLabel | ImageButton", "Paragraph frame"],
+            ["TitleFrame", "TextLabel", "Title text frame"],
+            ["ContentFrame", "TextLabel", "Content text frame"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Paragraph:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Paragraph:SetTitle("New paragraph title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Paragraph:SetContent("New paragraph content!")
+    ```
+    
+</Accordion>

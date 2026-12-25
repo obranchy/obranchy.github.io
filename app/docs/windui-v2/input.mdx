@@ -1,0 +1,109 @@
+export const metadata = {
+    icon: "character-cursor-ibeam",
+    title: "Input",
+    description:
+        "A text input with optional icons, placeholder, and change callback",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/input/preview.png" className="max-w-150" />
+
+<Space />
+
+# Input
+
+A text input with optional icons, placeholder, and change callback
+
+<Space />
+
+```luau
+local Input = Tab:Input({
+    Title = "Input element",
+	Placeholder = "Enter something",
+	InputIcon = "solar:chat-line-outline",
+    OnChange = function(Value, IsEnterPressed)
+        print(Value, IsEnterPressed)
+    end,
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon of input"],
+            ["Title", "string", '"Title"', "Title of input"],
+            ["Content", "string?", "nil", "Additional description"],
+            ["Value", "string?", '""', "Initial input value"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["IconSize", "number?", "20", "Icon size"],
+            ["InputIcon", "string?", "nil", "Icon displayed inside the input"],
+            ["Flag", "string?", "nil", "Flag used to save and load the input value"],
+            ["Placeholder", "string?", '"Enter..."', "Placeholder text"],
+            ["TitleColor", "string?", '"ElementTitle"', "Title color"],
+            ["AccentColor", "string?", '"StretchButton2"', "Accent color"],
+            ["StrokeColor", "string?", '"nil"', "Input stroke color"],
+            ["PlaceholderColor", "string?", '"Placeholder2"', "Placeholder text color"],
+            ["OnChange", "((Value: string, EnterPressed: boolean) -> any)?", "nil", "Callback when the value changes or Enter is pressed"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Icon", "string?", "Icon of input"],
+            ["Title", "string", "Title of input"],
+            ["Content", "string?", "Additional description"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["TitleColor", "string", "Title color"],
+            ["Placeholder", "string", "Placeholder text"],
+            ["Value", "string?", "Current input value"],
+            ["InputIcon", "string?", "Icon displayed inside the input"],
+            ["AccentColor", "string", "Accent color"],
+            ["StrokeColor", "string", "Input stroke color"],
+            ["PlaceholderColor", "string", "Placeholder text color"],
+            ["OnChange", "((Value: string, EnterPressed: boolean) -> any)?", "Callback when the value changes or Enter is pressed"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Input:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Input:SetTitle("New input title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Input:SetContent("New input content!")
+    ```
+    <Space />
+    #### Set Value
+    <Space />
+    ```luau
+    Input:Set("New value")
+    ```
+</Accordion>

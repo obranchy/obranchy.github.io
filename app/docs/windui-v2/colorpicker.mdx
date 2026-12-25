@@ -1,0 +1,102 @@
+export const metadata = {
+    icon: "paintbrush",
+    title: "Colorpicker",
+    description: "A popup for selecting a color and its transparency",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/colorpicker/preview.png" className="max-w-150" />
+<Image src="/previews/colorpicker/preview2.png" className="max-w-150" />
+
+<Space />
+
+# Colorpicker
+
+A popup for selecting a color and its transparency
+
+<Space />
+
+```luau
+local Colorpicker = Tab:Colorpicker({
+    Title = "Accent color",
+    Color = Color3.fromHex("#FFCC00"),
+    IsTransparent = true,
+    OnChange = function(Color, Transparency)
+        print(Color, Transparency)
+    end,
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon of colorpicker"],
+            ["Title", "string", '"Title"', "Title of colorpicker"],
+            ["Content", "string?", "nil", "Additional description"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["IconSize", "number?", "20", "Icon size"],
+            ["Flag", "string?", "nil", "Flag used to save and load the selected color"],
+            ["Color", "Color3", "Color3.fromRGB(255, 255, 255)", "Selected color"],
+            ["Transparency", "number?", "0", "Selected color transparency"],
+            ["IsTransparent", "boolean?", "false", "Whether transparency selection is enabled"],
+            ["OnChange", "((Color: Color3, Transparency: number?) -> any)?", "nil", "Callback when the selected color changes"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Icon", "string?", "Icon of colorpicker"],
+            ["Title", "string", "Title of colorpicker"],
+            ["Content", "string?", "Additional description"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["Color", "Color3", "Selected color"],
+            ["Transparency", "number", "Selected color transparency"],
+            ["IsTransparent", "boolean", "Whether transparency selection is enabled"],
+            ["Width", "number", "Width of colorpicker"],
+            ["Padding", "number", "Internal spacing"],
+            ["OnChange", "((Color: Color3, Transparency: number?) -> any)?", "Callback when the selected color changes"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+<Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Colorpicker:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Colorpicker:SetTitle("New colorpicker title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Colorpicker:SetContent("New colorpicker content!")
+    ```
+    <Space />
+    #### Set Color
+    <Space />
+    ```luau
+    Colorpicker:Set(Color3.fromRGB(255, 0, 0), 0)
+    ```
+</Accordion>

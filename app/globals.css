@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+    --background: #f2f2f7;
+    --background2: #ffffff;
+    --foreground: #171717;
+    --foreground2: rgba(60, 60, 67, 0.65);
+
+    --tab-default: #3c3c4399;
+    --tab-selected: #000000;
+
+    --typo-tertiary: #3c3c434d;
+
+    /* --typo-secondary: var(--tab-default); */
+
+    --c-mocha-red: #f38ba8;
+    --c-mocha-orange: #fab387;
+    --c-mocha-yellow: #f9e2af;
+    --c-mocha-default: #cdd6f4;
+
+    --secondary: #0000001a;
+    --tertiary: #ffffff;
+
+    --card: #ffffff;
+
+    --red: #ff383c;
+    --orange: #ff8d28;
+    --green: #34c759;
+    --blue: #0088ff;
+    --indigo: #6155f5;
+
+    --grid-pattern-heavy: transparent;
+    --border: #00000010;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-background2: var(--background2);
+    --color-foreground: var(--foreground);
+    --color-foreground2: var(--foreground2);
+
+    --color-secondary: var(--secondary);
+    --color-tertiary: var(--tertiary);
+    --color-card: var(--card);
+
+    --color-tab-default: var(--tab-default);
+    --color-tab-selected: var(--tab-selected);
+
+    --color-typo-secondary: var(--tab-default);
+    --color-typo-tertiary: var(--typo-tertiary);
+
+    --color-c-mocha-red: var(--c-mocha-red);
+    --color-c-mocha-orange: var(--c-mocha-orange);
+    --color-c-mocha-yellow: var(--c-mocha-yellow);
+    --color-c-mocha-default: var(--c-mocha-default);
+
+    --color-red: var(--red);
+    --color-orange: var(--orange);
+    --color-green: var(--green);
+    --color-blue: var(--blue);
+    --color-indigo: var(--indigo);
+
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+}
+
+:root[data-theme="dark"] {
+    --background: #0e0e0e;
+    --background2: #1c1c1e;
+    --foreground: #ededed;
+    --foreground2: rgba(235, 235, 245, 0.7);
+
+    --tab-default: #ebebf5b3;
+    --tab-selected: #ffffff;
+
+    --typo-tertiary: #ebebf54d;
+
+    /* --typo-secondary: var(--tab-default); */
+
+    --c-mocha-red: #f38ba8;
+    --c-mocha-orange: #fab387;
+    --c-mocha-yellow: #f9e2af;
+    --c-mocha-default: #cdd6f4;
+
+    --secondary: #ffffff26;
+    --tertiary: hsl(240, 2%, 15%);
+
+    --card: #1c1c1e;
+
+    --red: #ff4245;
+    --orange: #ff9230;
+    --green: #30d158;
+    --blue: #0091ff;
+    --indigo: #6d7cff;
+
+    --border: #f7f7ff08;
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    /* font-family:
+        -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+        system-ui, sans-serif !important; */
+    font-family: "Inter";
+}
+
+@media (max-width: 767px) {
+    main[data-sidebar-ready="false"] .docs-sidebar {
+        translate: -100% !important;
+    }
+
+    main[data-sidebar-ready="false"] .docs-sidebar-overlay {
+        opacity: 0 !important;
+    }
+
+    main[data-sidebar-ready="false"] .docs-sidebar-toggle {
+        translate: 0 !important;
+    }
+}
+
+::selection {
+    background: #0088ff;
+}
+
+@utility fade-bg {
+    background: linear-gradient(to top, transparent, var(--background));
+}
+
+@utility fade-mask {
+    mask-image: linear-gradient(to bottom, var(--background) 50%, transparent);
+}
+
+/* gr bl */
+
+.gradient-blur {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.gradient-blur span {
+    position: absolute;
+    inset: 0;
+}
+
+.gradient-blur span:first-child {
+    backdrop-filter: blur(1px);
+    -webkit-mask-image: linear-gradient(#000 70%, #0000 100%);
+    mask-image: linear-gradient(#000 70%, #0000 100%);
+}
+
+.gradient-blur span:nth-child(2) {
+    backdrop-filter: blur(2px);
+    -webkit-mask-image: linear-gradient(#000 55%, #0000 85%);
+    mask-image: linear-gradient(#000 55%, #0000 85%);
+}
+
+.gradient-blur span:nth-child(3) {
+    backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(#000 40%, #0000 70%);
+    mask-image: linear-gradient(#000 40%, #0000 70%);
+}
+
+.gradient-blur span:nth-child(4) {
+    backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(#000 25%, #0000 55%);
+    mask-image: linear-gradient(#000 25%, #0000 55%);
+}
+
+.gradient-blur span:nth-child(5) {
+    backdrop-filter: blur(16px);
+    -webkit-mask-image: linear-gradient(#000 10%, #0000 40%);
+    mask-image: linear-gradient(#000 10%, #0000 40%);
+}
+
+.gradient-blur span:nth-child(6) {
+    backdrop-filter: blur(32px);
+    -webkit-mask-image: linear-gradient(#000 0%, #0000 25%);
+    mask-image: linear-gradient(#000 0%, #0000 25%);
+}
+
+/* apple */
+
+#docs-layout > h1,
+#docs-layout > h2,
+#docs-layout > h3,
+#docs-layout > h4 {
+    width: 100% !important;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    @apply text-pretty!;
+}
+
+/* 
+#accordion-layout > h1,
+#accordion-layout > h2,
+#accordion-layout > h3,
+#accordion-layout > h4 {
+    padding-left: 18px !important;
+} */
+
+h1 {
+    font-size: 28px !important;
+    /* font-weight: 500; */
+}
+
+h2 {
+    font-size: 22px !important;
+    /* font-weight: 300; */
+}
+
+h3 {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+}
+
+h4 {
+    font-size: 17px !important;
+    font-weight: 650;
+}
+
+p {
+    /* @apply dark:text-[#ebebf5]/70! text-[#3C3C43]/70!; */
+    /* opacity: 0.75; */
+    color: var(--tab-default);
+    font-weight: 520;
+}
+
+hr {
+    opacity: 0.25 !important;
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+    border-radius: 99999px !important;
+}
+
+br {
+    width: 100%;
+    height: 0px;
+}
+
+code:not(pre code) {
+    background: var(--background2);
+    border-radius: 9999px;
+    font-size: 16px !important;
+    padding: 0.12em 0.45em;
+}
+
+#docs-layout a {
+    color: var(--blue) !important;
+    text-decoration: underline !important;
+
+    &:hover {
+        filter: brightness(1.2);
+    }
+}
+
+#docs-layout ul li {
+    padding-left: 24px !important;
+    position: relative;
+}
+#docs-layout ul li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    left: 6px !important;
+    background-color: var(--tab-default);
+    opacity: 0.8;
+    border-radius: 9999px;
+    position: absolute;
+    top: calc(26px / 2);
+    left: 0;
+}
+
+strong {
+    color: var(--foreground) !important;
+}
+
+ul li {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.grid-pattern-lines {
+    --grid-pattern-mx: 0px;
+    --grid-pattern-my: 0px;
+    --grid-pattern-ox: 0px;
+    --grid-pattern-oy: 0px;
+    --grid-pattern-nudge: 0px;
+
+    background-image:
+        linear-gradient(
+            to right,
+            var(--grid-pattern-heavy, transparent)
+                var(--grid-pattern-line-width, 1px),
+            transparent var(--grid-pattern-line-width, 1px)
+        ),
+        linear-gradient(
+            to bottom,
+            var(--grid-pattern-heavy, transparent)
+                var(--grid-pattern-line-width, 1px),
+            transparent var(--grid-pattern-line-width, 1px)
+        ),
+        linear-gradient(
+            to right,
+            var(--grid-pattern-color, var(--border))
+                var(--grid-pattern-line-width, 1px),
+            transparent var(--grid-pattern-line-width, 1px)
+        ),
+        linear-gradient(
+            to bottom,
+            var(--grid-pattern-color, var(--border))
+                var(--grid-pattern-line-width, 1px),
+            transparent var(--grid-pattern-line-width, 1px)
+        );
+    background-position:
+        var(--grid-pattern-mx)
+            calc(var(--grid-pattern-oy) - var(--grid-pattern-nudge)),
+        calc(var(--grid-pattern-ox) - var(--grid-pattern-nudge))
+            var(--grid-pattern-my),
+        var(--grid-pattern-ox)
+            calc(var(--grid-pattern-oy) - var(--grid-pattern-nudge)),
+        calc(var(--grid-pattern-ox) - var(--grid-pattern-nudge))
+            var(--grid-pattern-oy);
+    background-size:
+        calc(var(--grid-pattern-size, 40px) * var(--grid-pattern-major, 5))
+            calc(var(--grid-pattern-size, 40px) / 4),
+        calc(var(--grid-pattern-size, 40px) / 4)
+            calc(var(--grid-pattern-size, 40px) * var(--grid-pattern-major, 5)),
+        var(--grid-pattern-size, 40px) calc(var(--grid-pattern-size, 40px) / 4),
+        calc(var(--grid-pattern-size, 40px) / 4) var(--grid-pattern-size, 40px);
+}

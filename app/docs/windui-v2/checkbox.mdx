@@ -1,0 +1,117 @@
+export const metadata = {
+    icon: "checkmark-square",
+    title: "Checkbox",
+    description: "Toggle a boolean value with a checkbox control.",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/checkbox/preview.png" className="max-w-150" />
+
+<Space />
+
+# Checkbox
+
+Toggle a boolean value with a checkbox control.
+
+<Space />
+
+```luau
+local Checkbox = Tab:Checkbox({
+    Title = "Enable feature",
+	Content = "this will enable feature",
+	Value = false,
+	EnabledAccentColor = "Yellow", -- optional
+	EnabledIconColor = "Black", -- optional
+	OnToggle = function(Value)
+		print("Enabled:", Value)
+	end,
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon displayed with the checkbox"],
+            ["Title", "string", '"Title"', "Title text"],
+            ["Content", "string?", "nil", "Additional description"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["IconSize", "number?", "20", "Icon size"],
+            ["TitleColor", "string?", '"ElementTitle"', "Title text color"],
+            ["ContentColor", "string?", '"ElementContent"', "Description text color"],
+            ["Flag", "string?", "nil", "Flag used to save and load the checkbox value"],
+            ["Value", "boolean?", "false", "Initial checkbox state"],
+            ["OnToggle", "(Value: boolean) -> any", "nil", "Callback when the checkbox state changes"],
+            ["CheckboxIcon", "string?", '"lucide:check"', "Icon shown inside the checkbox"],
+            ["EnabledAccentColor", "string?", '"CheckboxEnabled"', "Accent color when checked"],
+            ["DisabledAccentColor", "string?", '"CheckboxDisabled"', "Accent color when unchecked"],
+            ["EnabledIconColor", "string?", '"CheckboxIconEnabled"', "Checkbox icon color when checked"],
+            ["DisabledIconColor", "string?", '"CheckboxIconDisabled"', "Checkbox icon color when unchecked"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Icon", "string?", "Icon displayed with the checkbox"],
+            ["Title", "string", "Title text"],
+            ["Content", "string?", "Additional description"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["TitleColor", "string", "Title text color"],
+            ["ContentColor", "string", "Description text color"],
+            ["Value", "boolean", "Current checkbox state"],
+            ["OnToggle", "(Value: boolean) -> any", "Callback when the checkbox state changes"],
+            ["CheckboxIcon", "string", "Icon shown inside the checkbox"],
+            ["EnabledAccentColor", "string", "Accent color when checked"],
+            ["DisabledAccentColor", "string", "Accent color when unchecked"],
+            ["EnabledIconColor", "string", "Checkbox icon color when checked"],
+            ["DisabledIconColor", "string", "Checkbox icon color when unchecked"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Checkbox:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Checkbox:SetTitle("New checkbox title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Checkbox:SetContent("New checkbox content!")
+    ```
+    <Space />
+    #### Set Value
+    <Space />
+    ```luau
+    Checkbox:Set(true)
+    ```
+    <Space />
+    #### Set Value Without Callback
+    <Space />
+    ```luau
+    Checkbox:Set(false, true)
+    ```
+</Accordion>

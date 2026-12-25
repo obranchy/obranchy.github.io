@@ -1,0 +1,144 @@
+export const metadata = {
+    icon: "tag",
+    title: "Tag",
+    description:
+        "Tags add a compact label to a tab, highlighting its status or calling attention to new content.",
+};
+
+import { Image } from "@/components/Image";
+import Space from "@/components/Space";
+import Table from "@/components/Table";
+import Accordion from "@/components/Accordion";
+import SmallDesc from "@/components/SmallDesc";
+import Tabs, { Tab } from "@/components/Tabs";
+
+<Image src="/previews/window/tagpreview.png" className="max-w-150" />
+<SmallDesc className="max-w-150">Tag in a [window](./window)</SmallDesc>
+<Space />
+
+<Image src="/previews/tab/tagpreview.png" className="max-w-150" />
+<SmallDesc className="max-w-150">Tag in a [tab](./tab)</SmallDesc>
+
+<Space />
+
+## Tag
+
+Tags add a compact label to a tab, highlighting its status or calling attention to new content.
+
+It can be created for a [window](./window) and a [tab](./tab)
+
+<Space />
+
+<Tabs>
+    <Tab label="For a window">
+        ```luau
+        local Tag = Window:Tag({
+            Title = "Tag",
+
+            AccentColor = "Yellow",
+            TitleColor = "Black",
+            IconColor = "Black",
+        })
+        ```
+
+    </Tab>
+    <Tab label="For a tab">
+        ```luau
+        local Tag = Tab:Tag({
+            Title = "Tag",
+
+            AccentColor = "Yellow",
+            TitleColor = "Black",
+            IconColor = "Black",
+        })
+        ```
+
+    </Tab>
+
+</Tabs>
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Title", "string", '"Tag"', "Title of tag"],
+            ["Icon", "string?", "nil", "Icon of tag"],
+            ["IconSize", "number?", "18", "Size of icon"],
+            ["Radius", "number?", "22", "Corner radius or tag"],
+            ["AccentColor", "string?", '"TagAccent"', "Default background color"],
+            ["TitleColor", "string?", '"TagTitle"', "Default title color"],
+            ["IconColor", "string?", '"TagIcon"', "Default icon color"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Title", "string", "Title of tag"],
+            ["Icon", "string?", "Icon of tag"],
+            ["IconSize", "number", "Size of icon"],
+            ["Radius", "number", "Corner radius of tag"],
+            ["Height", "number", "Height of tag"],
+            ["AccentColor", "string", "Background color"],
+            ["TitleColor", "string", "Title color"],
+            ["IconColor", "string", "Icon color"],
+            ["TagFrame", "ImageLabel", "Tag frame"],
+            ["IconFrame", "ImageLabel", "Icon frame"],
+            ["TitleFrame", "TextLabel", "Title frame"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Tag:SetIcon(Icon: string)
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Tag:SetTitle(Title: string)
+    ```
+    <Space />
+    #### Set Accent Color
+    <Space />
+    ```luau
+    Tag:SetAccentColor(Color: string)
+    ```
+    <Space />
+    #### Set Title Color
+    <Space />
+    ```luau
+    Tag:SetTitleColor(Color: string)
+    ```
+    <Space />
+    #### Set Icon Color
+    <Space />
+    ```luau
+    Tag:SetIconColor(Color: string)
+    ```
+    <Space />
+    #### Hide
+    <Space />
+    ```luau
+    Tag:Hide()
+    ```
+    <Space />
+    #### Show
+    <Space />
+    ```luau
+    Tag:Show()
+    ```
+
+</Accordion>

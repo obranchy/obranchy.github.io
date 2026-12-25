@@ -1,0 +1,82 @@
+export const metadata = {
+    icon: "book",
+    title: "Introduction",
+    description: "Info about windui-v2",
+};
+
+import { Image } from "@/components/Image";
+import { Video } from "@/components/Video";
+import Space from "@/components/Space";
+import SmallDesc from "@/components/SmallDesc";
+
+{/* <Image src="/previews/window-dark.png" /> */}
+
+<Image src="/previews/introduction/banner.png" className="max-w-150 " />
+{/* <Image
+    src="/previews/introduction/banner-dark.png"
+    className="max-w-150 dark:block hidden"
+/> */}
+
+<Space />
+
+# WindUI V2
+
+WindUI is a roblox ui library for exploits. <br/>
+It contains many ready-made elements, but you can also add or **create custom GUIs** with `Creator` module.
+
+<Space />
+
+### Loader
+
+```luau
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/windui-v2/releases/latest/download/main.luau"))()
+```
+
+<Space />
+
+---
+
+<Space />
+
+### `Creator` Module (docs will be soon)
+
+```luau
+-- it includes built-in modules for creating a custom GUI: themes, languages, icons, frame drag functionality, file system, etc
+local Creator = WindUI.Creator
+```
+
+<Space />
+
+---
+
+<Space />
+
+### Load custom images/assets
+
+You can load custom images/assets from url with `WindUI:LoadAsset()`
+
+<Space />
+
+#### Example:
+
+```luau
+WindUI:KeySystem({
+	Title = "Custom Thumbnail",
+	Thumbnail = {
+		Enabled = true,
+		Image = WindUI:LoadAsset("https://images.pexels.com/photos/38118567/pexels-photo-38118567.jpeg"),
+	},
+	ButtonAccentColor = "White", -- white `Continue` button to complement the image
+	ButtonTitleColor = "Black",
+	OnKey = function() end,
+})
+```
+
+<Space />
+
+#### Result:
+
+<Image
+    src="/previews/introduction/customassetpreview.png"
+    className="max-w-150"
+/>

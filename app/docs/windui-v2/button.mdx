@@ -1,0 +1,200 @@
+export const metadata = {
+    icon: "button-horizontal",
+    title: "Button",
+    description: "Element that lets users trigger an action",
+};
+
+import { Image } from "@/components/Image";
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+
+<Image src="/previews/button/preview.png" className="max-w-150" />
+
+<Space />
+
+# Button
+
+Element that lets users trigger an action
+
+There are 2 types of buttons: `Button` and `ButtonGroup`
+
+<Space />
+
+### Button
+
+```luau
+local Button = Tab:Button({
+	Title = "Button element",
+    AccentColor = "Yellow",
+    TitleColor = "Black",
+	OnClick = function()
+        print("Clicked")
+    end
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon of button"],
+            ["Title", "string", '"Title"', "Title of button"],
+            ["Content", "string?", 'nil', "Subtitle of button"],
+            ["IconSize", "number?", '20', "Icon size"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["AccentColor", "string?", '"Element"', "Button background"],
+            ["TitleColor", "string?", '"ElementTitle"', "Button title background"],
+            ["ContentColor", "string?", '"ElementContent"', "Button content background"],
+            ["TextXAlignment", '("Left" | "Center" | "Right")?', '"Center"', "Horizontal alignment of text"],
+            ["OnClick", "() -> any", 'nil', "Callback when the button is clicked"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Index", "string", "Index of button"],
+            ["Icon", "string?", "Icon of button"],
+            ["Title", "string", "Title of button"],
+            ["Content", "string?", "Subtitle of button"],
+            ["IconSize", "number", "Icon size"],
+            ["IconColor", "string", "Icon color"],
+            ["TextXAlignment", '("Left" | "Center" | "Right")?', "Horizontal alignment of text"],
+            ["OnClick", "() -> any", "Callback when the button is clicked"],
+
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Button:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Button:SetTitle("New button title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Button:SetContent("New button content!")
+    ```
+
+</Accordion>
+
+<Space />
+
+### ButtonGroup
+
+```luau
+local ButtonGroup = Tab:ButtonGroup({
+	Title = "Button element",
+	Actions = {
+		{
+			Title = "Button 2",
+			AccentColor = "YellowHalfTransparent",
+			TitleColor = "Yellow",
+		},
+		{
+			Title = "Button",
+			AccentColor = "Yellow",
+			TitleColor = "Black",
+		},
+	},
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon of button"],
+            ["Title", "string", '"Button"', "Title of button"],
+            ["Content", "string?", 'nil', "Subtitle of button"],
+            ["IconSize", "number?", '20', "Icon size"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["Actions", "{ ActionType }", '{}', "Actions (buttons)"],
+        ]}
+
+    />
+
+    <Space/>
+
+    ### `ActionType`
+
+    <Space/>
+
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon of action"],
+            ["Title", "string?", "nil", "Title of action"],
+            ["AccentColor", "string?", '"Blue"', "Background color of button"],
+            ["TitleColor", "string?", '"Foreground"', "Title color"],
+            ["IconColor", "string?", '"Foreground"', "Icon color"],
+            ["IconSize", "number?", "17", "Icon size"],
+            ["Radius", "number?", "17", "Corner radius of action"],
+            ["OnClick", "(() -> nil)?", "nil", "Callback when clicked"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Index", "string", "Index of button"],
+            ["Icon", "string?", "Icon of button"],
+            ["Title", "string", "Title of button"],
+            ["Content", "string?", "Subtitle of button"],
+            ["IconSize", "number", "Icon size"],
+            ["IconColor", "string", "Icon color"],
+            ["Actions", "{ ActionType }", "Actions (buttons)"],
+
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    ButtonGroup:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    ButtonGroup:SetTitle("New button title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    ButtonGroup:SetContent("New button content!")
+    ```
+
+</Accordion>

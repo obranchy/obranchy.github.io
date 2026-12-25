@@ -1,0 +1,189 @@
+export const metadata = {
+    icon: "square-stack-3d-down-forward",
+    title: "HStack & VStack",
+    description: "Arrange a list of elements horizontally or vertically",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import SmallDesc from "@/components/SmallDesc";
+import { Image } from "@/components/Image";
+import Tabs, { Tab } from "@/components/Tabs";
+
+# HStack & VStack
+
+HStack and VStack arrange a list of elements horizontally or vertically. Unlike a Group, they do not join the elements into a single grouped component
+
+<Space />
+
+<Tabs>
+    <Tab label="HStack">
+        ```luau
+        local HStack = Tab:HStack()
+
+        HStack:Button({
+            Title = "First",
+        })
+
+        HStack:Button({
+            Title = "Second",
+        })
+        ```
+
+        <div className="lg:hidden flex flex-col gap-0">
+            <Space />
+
+            <Image src="/previews/hstackvstack/horizontalpreview.png" className="" />
+        </div>
+    </Tab>
+    <Tab label="VStack">
+        ```luau
+        local VStack = Tab:VStack()
+
+        VStack:Button({
+            Title = "First",
+        })
+
+        VStack:Button({
+            Title = "Second",
+        })
+        ```
+
+        <div className="lg:hidden flex flex-col gap-0">
+            <Space />
+
+            <Image src="/previews/hstackvstack/verticalpreview.png" className=""/>
+        </div>
+    </Tab>
+    <Tab label="Both">
+        ```luau
+        local HStack = Tab:HStack()
+
+        local VStackLeft = HStack:VStack()
+        local VStackRight = HStack:VStack()
+
+        VStackLeft:Button({
+            Title = "Left",
+            Content = "Button on left side"
+        })
+        VStackLeft:Button({
+            Title = "Left",
+            Content = "Button on left side"
+        })
+
+        local RightGroup = VStackRight:Group()
+        RightGroup:Button({
+            Title = "Right",
+        })
+        RightGroup:Button({
+            Title = "Right",
+        })
+
+        ```
+
+        <div className="lg:hidden flex flex-col gap-0">
+            <Space />
+
+            <Image src="/previews/hstackvstack/bothpreview.png" className=""/>
+        </div>
+    </Tab>
+
+</Tabs>
+
+<Space className="h-2!" />
+
+<div className="flex flex-row items-center justify-center gap-4 max-lg:hidden">
+    <div className="flex flex-col items-center gap-0">
+        <Image
+            src="/previews/hstackvstack/horizontalpreview.png"
+            className=""
+        />
+
+        <SmallDesc>HStack</SmallDesc>
+    </div>
+    <div className="flex flex-col items-center gap-0">
+        <Image
+            src="/previews/hstackvstack/verticalpreview.png"
+            className=""
+        />
+
+        <SmallDesc>VStack</SmallDesc>
+    </div>
+    <div className="flex flex-col items-center gap-0">
+        <Image
+            src="/previews/hstackvstack/bothpreview.png"
+            className=""
+        />
+
+        <SmallDesc>Both</SmallDesc>
+    </div>
+
+</div>
+
+<Space />
+
+---
+
+<Space />
+
+## Structure
+
+<Space />
+
+<div className="flex flex-row items-center justify-center gap-4 max-lg:flex-col">
+    <div className="flex flex-col items-center gap-0">
+        <Image
+            src="/previews/hstackvstack/hstackstructure.png"
+            className=""
+        />
+
+        <SmallDesc>HStack</SmallDesc>
+    </div>
+    <div className="flex flex-col items-center gap-0">
+        <Image
+            src="/previews/hstackvstack/vstackstructure.png"
+            className=""
+        />
+
+        <SmallDesc>VStack</SmallDesc>
+    </div>
+    <div className="flex flex-col items-center gap-0">
+        <Image
+            src="/previews/hstackvstack/bothstructure.png"
+            className=""
+        />
+
+        <SmallDesc>Both</SmallDesc>
+    </div>
+
+</div>
+
+<Space />
+
+---
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["--", "--", "--", "--"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["--", "--", "--"],
+        ]}
+
+    />
+
+</Accordion>

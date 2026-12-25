@@ -1,0 +1,114 @@
+export const metadata = {
+    icon: "keyboard",
+    title: "Keybind",
+    description:
+        "Bind an action to a keyboard key or input and handle its events.",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/keybind/preview.png" className="max-w-150" />
+
+<Space />
+
+# Keybind
+
+Bind an action to a keyboard key or input and handle its events.
+
+<Space />
+
+```luau
+local Keybind = Tab:Keybind({
+    Title = "Toggle menu",
+    KeyCode = Enum.KeyCode.RightShift,
+    OnKeyCode = function(KeyCode)
+        print("Pressed:", KeyCode)
+    end,
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon displayed with the keybind"],
+            ["Title", "string", '"Title"', "Title text"],
+            ["Content", "string?", "nil", "Additional description"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["IconSize", "number?", "20", "Icon size"],
+            ["TitleColor", "string?", '"ElementTitle"', "Title text color"],
+            ["ContentColor", "string?", '"ElementContent"', "Description text color"],
+            ["Flag", "FlagProp?", "nil", "Flag used to save and load the keybind"],
+            ["KeyCode", "Enum.KeyCode | Enum.UserInputType", "Enum.KeyCode.G", "Key or input bound to the action"],
+            ["IgnoreKeyCodes", "{ Enum.KeyCode | Enum.UserInputType }?", `{Enum.UserInputType.MouseButton1,
+Enum.UserInputType.MouseButton2}`, "Keys or inputs ignored by the keybind"],
+            ["Enabled", "boolean?", "true", "Whether the keybind is enabled"],
+            ["CanToggled", "boolean?", "false", "Adds a checkbox"],
+            ["EnabledAccentColor", "string?", '"CheckboxEnabled"', "Checkbox accent color when enabled"],
+            ["DisabledAccentColor", "string?", '"CheckboxDisabled"', "Checkbox accent color when disabled"],
+            ["EnabledIconColor", "string?", '"CheckboxIconEnabled"', "Checkbox icon color when enabled"],
+            ["DisabledIconColor", "string?", '"CheckboxIconDisabled"', "Checkbox icon color when disabled"],
+            ["OnKeyCode", "((KeyCode: Enum.KeyCode | Enum.UserInputType) -> any)?", "nil", "Callback when the bound key or input is pressed"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Icon", "string?", "Icon displayed with the keybind"],
+            ["Title", "string", "Title text"],
+            ["Content", "string?", "Additional description"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["TitleColor", "string", "Title text color"],
+            ["ContentColor", "string", "Description text color"],
+            ["KeyCode", "Enum.KeyCode | Enum.UserInputType", "Key or input bound to the action"],
+            ["IgnoreKeyCodes", "{ Enum.KeyCode | Enum.UserInputType }?", "Keys or inputs ignored by the keybind"],
+            ["Enabled", "boolean", "Whether the keybind is enabled"],
+            ["CanToggled", "boolean", "Whether the keybind can be toggled"],
+            ["EnabledAccentColor", "string?", "Accent color when enabled"],
+            ["DisabledAccentColor", "string?", "Accent color when disabled"],
+            ["EnabledIconColor", "string?", "Icon color when enabled"],
+            ["DisabledIconColor", "string?", "Icon color when disabled"],
+            ["OnKeyCode", "((KeyCode: Enum.KeyCode | Enum.UserInputType) -> any)?", "Callback when the bound key or input is pressed"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Keybind:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Keybind:SetTitle("New keybind title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Keybind:SetContent("New keybind content!")
+    ```
+    <Space />
+    #### Set Key
+    <Space />
+    ```luau
+    Keybind:Set(Enum.KeyCode.LeftShift)
+    ```
+</Accordion>

@@ -1,0 +1,77 @@
+export const metadata = {
+    icon: "vial-viewfinder",
+    title: "Viewport",
+    description: "Display and interact with a 3D object inside a UI viewport.",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/viewport/preview.png" className="max-w-150" />
+
+<Space />
+
+# Viewport
+
+Display and interact with a 3D object inside a UI viewport.
+
+<Space />
+
+```luau
+local Viewport = Tab:Viewport({
+    Object = Instance.new("Part"),
+    Interactive = true,
+    Height = 240,
+    --Camera = ...
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Object", "Instance", "nil", "Object to display in the viewport"],
+            ["Camera", "Camera?", 'Instance.new("Camera")', "Camera used to view the object"],
+            ["Interactive", "boolean?", "false", "Whether the viewport can be interacted with"],
+            ["Height", "number?", "200", "Height of the viewport"],
+            ["Focused", "boolean?", "true", "Whether the viewport starts focused on the object"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Object", "Instance", "Object displayed in the viewport"],
+            ["Camera", "Camera", "Camera used to view the object"],
+            ["Interactive", "boolean", "Whether the viewport can be interacted with"],
+            ["Height", "number", "Height of the viewport"],
+            ["Focused", "boolean", "Whether the viewport is focused on the object"],
+            ["ViewportFrame", "ViewportFrame", "Frame displaying the 3D object"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Focus
+    <Space />
+    ```luau
+    Viewport:Focus()
+    ```
+    <Space />
+    #### Force Focus
+    <Space />
+    ```luau
+    Viewport:Focus(true)
+    ```
+</Accordion>

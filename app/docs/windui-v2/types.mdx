@@ -1,0 +1,65 @@
+export const metadata = {
+    icon: "cube",
+    title: "Types",
+    description: "Autocomplete and types check",
+};
+
+import { Image } from "@/components/Image";
+import Space from "@/components/Space";
+
+# Autocomplete and types check
+
+WindUI already includes built-in type definitions. To use them, u need **VS Code**, [Luau LSP](https://marketplace.visualstudio.com/items?itemName=JohnnyMorganz.luau-lsp) and the [Rojo](https://rojo.space) extension,
+then add [WindUI's types](https://github.com/Footagesus/WindUI/blob/main/src/types/init.lua) to your project and configure **default.project.json**.
+
+After that, the editor will be able to show suggestions, provide autocomplete, and check types when using WindUI.
+
+<Space />
+#### Structure of project
+
+<Image src="/previews/types/structure.png" className="max-w-86" />
+
+<Space />
+
+- `Script.luau` - your main script
+- `Types.luau` - windui [types](https://github.com/Footagesus/WindUI/blob/main/src/types/init.lua)
+
+<Space />
+
+#### `default.project.json`
+
+```json
+{
+    "name": "windui-v2",
+    "tree": {
+        "$className": "DataModel",
+        "$path": "src"
+    }
+}
+```
+
+<Space />
+
+#### `Script.luau`
+
+```luau
+local Types = require(script.Parent.Types)
+
+local WindUI: Types.LibraryType = loadstring(game:HttpGet("https://github.com/Footagesus/windui-v2/releases/latest/download/main.lua"))() :: any
+```
+
+<Space />
+
+#### `sourcemap.json`
+
+sourcemap.json will be automatically generated with this bash command
+
+```bash
+rojo sourcemap default.project.json --output sourcemap.json --watch
+```
+
+<Space />
+
+#### Result
+
+<Image src="/previews/types/result.png" className="max-w-190" />

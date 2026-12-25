@@ -1,0 +1,75 @@
+export const metadata = {
+    icon: "text-viewfinder",
+    title: "Code",
+    description: "Display code snippets with optional copy controls.",
+};
+
+import { Image } from "@/components/Image";
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+
+<Image src="/previews/code/preview.png" className="max-w-150" />
+
+<Space />
+
+# Code
+
+Display code snippets with optional copy controls.
+
+<Space />
+
+```luau
+local Code = Tab:Code({
+    Title = "Example", -- can be removed
+    Code = 'print("Hello, world!")',
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Title", "string?", "nil", "Title of code block"],
+            ["Code", "string", '""', "Code to display"],
+            ["CodeSize", "number?", "16", "Text size of code"],
+            ["CanCopy", "boolean?", "true", "Whether the code can be copied"],
+            ["MaxHeight", "number?", "nil", "Maximum height of code block"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Title", "string?", "Title of code block"],
+            ["Code", "string", "Code to display"],
+            ["CodeSize", "number?", "Text size of code"],
+            ["CanCopy", "boolean", "Whether the code can be copied"],
+            ["MaxHeight", "number?", "Maximum height of code block"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Code
+    <Space />
+    ```luau
+    Code:SetCode('print("New code!")')
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Code:SetTitle('print("New code!")')
+    ```
+
+</Accordion>

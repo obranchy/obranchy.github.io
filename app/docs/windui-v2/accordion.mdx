@@ -1,0 +1,110 @@
+export const metadata = {
+    icon: "chevron-down-circle",
+    title: "Accordion",
+    description: "Organize content into expandable sections.",
+};
+
+import { Image } from "@/components/Image";
+import Tabs, { Tab } from "@/components/Tabs";
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+
+<Image src="/previews/accordion/preview.png" className="max-w-150" />
+
+<Space />
+
+# Accordion
+
+An accordion organizes content into sections that can be expanded or collapsed.
+
+<Space />
+
+```luau
+local Accordion = Tab:Accordion({
+    Title = "Accordion",
+    Icon = "lucide:bird",
+    IconColor = "Yellow",
+    Opened = true,
+})
+```
+
+<Space />
+
+All elements are created within an accordion in the usual way:
+
+<Space />
+
+```luau
+Accordion:Button(...)
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon of accordion"],
+            ["Title", "string", '"Accordion"', "Title of accordion"],
+            ["Content", "string?", 'nil', "Subtitle of accordion"],
+            ["IconSize", "number?", '20', "Icon size"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["Opened", "boolean?", 'false', "Is accordion opened"],
+            ["IsPadding", "boolean?", "true", "Adds some space to left and right"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Index", "string", "Index of accordion"],
+            ["Icon", "string?", "Icon of accordion"],
+            ["Title", "string", "Title of accordion"],
+            ["Content", "string?", "Subtitle of accordion"],
+            ["Opened", "boolean", "Is accordion opened"],
+            ["IsPadding", "boolean", "--"],
+            ["Elements", "{ any }", "All elements in accordion"],
+
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Accordion:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Accordion:SetTitle("New accAccordion title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Accordion:SetContent("New accAccordion content!")
+    ```
+    <Space />
+    #### Open accordion
+    <Space />
+    ```luau
+    Accordion:Open()
+    ```
+    <Space />
+    #### Close accordion
+    <Space />
+    ```luau
+    Accordion:Close()
+    ```
+</Accordion>

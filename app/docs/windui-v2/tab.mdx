@@ -1,0 +1,165 @@
+export const metadata = {
+    icon: "sidebar-left",
+    title: "Tab",
+    description:
+        "Tabs organize window content into separate sections that users can switch between from the sidebar",
+};
+
+import { Preview } from "@/components/Preview";
+import { Image } from "@/components/Image";
+import Window from "@/components/windui/Window";
+import Space from "@/components/Space";
+import Table from "@/components/Table";
+import Accordion from "@/components/Accordion";
+import Tabs, { Tab } from "@/components/Tabs";
+
+<Image src="/previews/tab/preview.png" className="max-w-150" />
+
+<Space />
+
+# Tab
+
+Tabs organize window content into separate sections that users can switch between from the sidebar
+
+<Space />
+
+<Tabs>
+    <Tab label="Default">
+
+```luau
+local GeneralTab = Window:Tab({
+    Icon = "lucide:house",
+    Title = "General",
+})
+```
+
+<Space />
+
+<Image src="/previews/tab/tab1preview.png" className="max-w-150" />
+
+    </Tab>
+    <Tab label="Colored Icon">
+
+```luau
+local GeneralTab = Window:Tab({
+    Icon = "lucide:house",
+    Title = "General",
+
+    IconColor = "Yellow",
+    SelectedIconColor = "Yellow", -- icon color when tab is selected
+})
+```
+
+<Space />
+
+<Image src="/previews/tab/tab2preview.png" className="max-w-150" />
+
+    </Tab>
+    <Tab label="Colored Background">
+
+```luau
+local GeneralTab = Window:Tab({
+    Icon = "lucide:house",
+    Title = "General",
+
+    IconColor = "Yellow",
+
+    -- when tab is selected
+    SelectedIconColor = "Black",
+    SelectedTitleColor = "Black",
+    SelectedAccentColor = "Yellow", --background
+
+})
+
+```
+
+<Space />
+
+<Image src="/previews/tab/tab3preview.png" className="max-w-150" />
+
+    </Tab>
+
+</Tabs>
+
+<Space />
+
+---
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Title", "string", '"Tab"', "Title of tab"],
+            ["Icon", "string?", "nil", "Icon of tab"],
+            ["IconSize", "number?", "18", "Size of icon"],
+            ["IsTopbar", "boolean?", "true", "Is topbar showing"],
+            ["Selected", "boolean?", "false", "Automatically opens the tab"],
+            ["SelectedAccentColor", "string?", '"Tab"', "Background color when selected"],
+            ["SelectedTitleColor", "string?", '"TabTitle"', "Title color when selected"],
+            ["SelectedIconColor", "string?", '"TabIcon"', "Icon color when selected"],
+            ["AccentColor", "string?", '"TabHidden"', "Default background color"],
+            ["TitleColor", "string?", '"TabHiddenTitle"', "Default title color"],
+            ["IconColor", "string?", '"TabHiddenIcon"', "Default icon color"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Index", "string", "Index of tab"],
+            ["Title", "string", "Title of tab"],
+            ["Icon", "string?", "Icon of tab"],
+            ["IconSize", "number", "Size of icon"],
+            ["IsTopbar", "boolean?", "Is topbar showing"],
+            ["Selected", "boolean", "Automatically opens the tab"],
+            ["SelectedAccentColor", "string", "Background color when selected"],
+            ["SelectedTitleColor", "string", "Title color when selected"],
+            ["SelectedIconColor", "string",  "Icon color when selected"],
+            ["AccentColor", "string",  "Default background color"],
+            ["TitleColor", "string",  "Default title color"],
+            ["IconColor", "string",  "Default icon color"],
+            ["HolderFrame", "Frame", "Frame that holds TabFrame, Background, etc"],
+            ["IconFrame", "ImageLabel", "--"],
+            ["TitleFrame", "TextLabel", "--"],
+            ["TabFrame", "ImageLabel", "Frame that holds title, icon, and tabs on right side"],
+            ["ContentFrame", "Frame", "Frame that holds content topbar and content scrollframe"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Tab:SetIcon(Icon: string?)
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Tab:SetTitle(Title: string)
+    ```
+    <Space/>
+    #### OnSelect
+    <Space/>
+    ```luau
+    local Connection = Tab.OnSelect:Connect(function(IsCurrentTab) -- It is called every time the user selects any tab
+        if IsCurrentTab then
+            print("Tab selected!")
+        end
+    end)
+
+    -- and it can be disconnected/stopped
+    Connection:Disconnect()
+    ```
+
+</Accordion>

@@ -1,0 +1,221 @@
+export const metadata = {
+    icon: "mac-window",
+    title: "Window",
+    description: "Main element that holds other elements",
+};
+
+import { Preview } from "@/components/Preview";
+import { Image } from "@/components/Image";
+import { Video } from "@/components/Video";
+import Window from "@/components/windui/Window";
+import Space from "@/components/Space";
+import Table from "@/components/Table";
+import Accordion from "@/components/Accordion";
+
+<Image src="/previews/window/preview.png" className="max-w-150" />
+
+<Space />
+
+# Window
+
+Main element that holds other elements
+
+<Space />
+
+```luau
+local Window = WindUI:Window({
+    Title = "Window",
+})
+-- window is closed by default, so u need to open it
+Window:Show()
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Title", "string?", "nil", "Title of window"],
+            ["Author", "string?", "nil", "Author of window"],
+            ["Icon", "string?", "nil", "Icon of window"],
+            ["IconSize", "number?", '18', "Icon size"],
+            ["IconColor", "string?", '"WindowIcon"', "Icon color"],
+            ["Size", "Vector2?", "Vector2.new(690, 390)", "Size of window"],
+            ["MaxSize", "Vector2?", "Vector2.new(930, 720)", "Max Size of window"],
+            ["MinSize", "Vector2?", "Vector2.new(540, 300)", "Min Size of window"],
+            ["IsFlat", "boolean?", "false", "Removes glass"],
+            ["IsRefractions", "boolean?", "false", "Enables glass refractions (can be laggy)"],
+            ["IsSearchBar", "boolean?", "false", "Enables search button"],
+            ["IsSidebarToggle", "boolean?", "false", "Enables sidebar-toggle button"],
+            ["SidebarOnlyIcon", "boolean?", "false", "Shows only icons in the sidebar"],
+            ["SidebarWidth", "number?", "210", "Width of left sidebar"],
+            ["DragWidth", "number?", "140", "Width of drag-frame (under window)"],
+            ["Radius", "number?", "24", "Corner radius of window and all elements in window (experimental)"],
+            ["Config", "{ AutoSave: boolean?, AutoLoad: boolean?, Path: string }?", "nil", "Configs for saving all changes"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Index", "string", "Index of window"],
+            ["Icon", "string?", "Icon of window"],
+            ["Title", "string", "Title of window"],
+            ["Author", "string?", "Author of window"],
+            ["Size", "Vector2", "Size of window"],
+            ["MinSize", "Vector2", "Min size of window"],
+            ["MaxSize", "Vector2", "Max size of window"],
+            ["IconColor", "string", "Color of icon"],
+            ["IconSize", "number", "Size of icon"],
+            ["IsRefractions", "boolean", "Is glass refractions enabled"],
+            ["Radius", "number", "Corner radius of window and all elements in window"],
+            ["SidebarWidth", "number", "Width of left sidebar"],
+            ["SidebarOnlyIcon", "boolean", "Is only icons showed in the sidebar"],
+            ["DragWidth", "number", "Width of drag-frame (under window)"],
+            ["IsSearchBar", "boolean", "Is search button enabled"],
+            ["IsSidebarToggle", "boolean", "Is sidebar toggle button enabled"],
+            ["IsFlat", "boolean", "Is glass disabled"],
+            ["AccentColor", "string", "Accent color of window and other elements"],
+            ["AccentForegroundColor", "string", "Accent color of some text and icons"],
+            ["Holder", "Frame", "Frame that holds window"],
+            ["Padding", "number", "Padding of window (6)"],
+            ["Opened", "boolean", "Is Window opened"],
+            ["ShowingSomething", "boolean", "Is Window showing something (dialog, colorpicker, etc)"],
+            ["DarkeningFrame", "ImageLabel", "Frame that holds dialogs, colorpicker, etc"],
+            ["ActiveDialogs", "{ [string]: DialogType }", "Dialogs currently active in the window"],
+            ["Config", "ConfigType", "--"],
+            ["Flags", "{ [string]: any }", "Elements that have `Flag` (metatable)"],
+            ["AllElementsWithFlag", "{ [string]: any }", "Elements that have `Flag`"],
+            ["AllElements", "{ any }", "All elements"],
+
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Open window
+    <Space />
+    ```luau
+    Window:Open()
+    ```
+    <Space />
+    #### Close window
+    <Space />
+    ```luau
+    Window:Close()
+    ```
+    <Space />
+    #### Destroy window
+    <Space />
+    ```luau
+    Window:Destroy()
+    ```
+    <Space />
+    #### Bottom button
+    <Space />
+    ```luau
+    Window:BottomButton({
+        Title = "Some Button",
+        Icon = "lucide:puzzle",
+        OnClick = function()
+            print("Clicked Button with puzzle icon")
+        end
+    })
+    ```
+    <Space />
+    #### On Value change
+    <Space />
+    ```luau
+    Window.OnValueChange:Connect(function(Key, Value) 
+        --example:
+        if Key == "IsRefractions" then  -- changed Window.IsRefractions
+            print("Changed refractions:", Value)
+        end
+    end)
+    ```
+</Accordion>
+
+<Space />
+
+---
+
+<Space />
+
+## Multiple Window
+
+WindUI supports multiple windows (in one script)
+
+<Space />
+
+<Image
+    alt="Multi Window"
+    src="/previews/window/multiwindow.png"
+    className="max-w-150"
+/>
+
+<Space />
+
+---
+
+<Space />
+
+## Bottom Bar
+
+Window have a bottom bar that opens when you click on the drag frame
+
+<Space />
+
+<Video src="/previews/window/bottombar.mov" className="max-w-150" />
+
+<Space />
+
+#### You can create custom buttons
+
+```luau
+Window:BottomButton({
+    Title = "Some Button",
+    Icon = "lucide:puzzle",
+    OnClick = function()
+        print("Clicked Button with puzzle icon")
+    end
+})
+```
+
+<Space />
+
+---
+
+<Space />
+
+## Refractions
+
+WindUI have a realtime glass refractions
+
+<Space />
+
+<Video
+    src="/previews/introduction/refractionspreview.mov"
+    className="max-w-150"
+/>
+
+<Space />
+
+---
+
+<Space />
+
+## Flat mode
+
+If you don't like the iOS style, you can turn it off with `IsFlat = true`
+
+<Space />
+
+<Image src="/previews/window/flatpreview.png" className="max-w-150" />

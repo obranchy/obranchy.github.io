@@ -1,0 +1,237 @@
+export const metadata = {
+    icon: "filemenu-and-selection",
+    title: "Dropdown",
+    description:
+        "A selectable list of options with optional search and multi-select",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/dropdown/preview.png" className="max-w-150" />
+<Image src="/previews/dropdown/preview2.png" className="max-w-150" />
+
+<Space />
+
+# Dropdown
+
+A selectable list of options with optional search and multi-select
+
+<Space />
+
+```luau
+local Dropdown = Tab:Dropdown({
+    Title = "Favorite color",
+    Options = { "Red", "Yellow", "Green", "Blue", "Brown" },
+    Selected = "Blue",
+    OnChange = function(Value)
+        print("Selected:", Value)
+    end,
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon of dropdown"],
+            ["Title", "string", '"Title"', "Title of dropdown"],
+            ["Content", "string?", "nil", "Additional description"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["IconSize", "number?", "20", "Icon size"],
+            ["Options", "{ OptionType }", "{}", "Available options"],
+            ["Selected", "string? | { [string]: string }", '"" or {}', "Initially selected option or options"],
+            ["Advanced", "boolean?", "false", "Use the advanced dropdown style"],
+            /*["IsSearchBar", "boolean?", "false", "Show an option search field"],*/
+            ["IsMulti", "boolean?", "false", "Multiple options can be selected"],
+            ["AllowNone", "boolean?", "true", "Selection can be cleared"],
+            ["MaxButtonWidth", "number", "180", "Maximum width of the selection button"],
+            ["ButtonTitle", "string?", "--", "Custom title for the selection button"],
+            ["Width", "number?", "240", "Width of dropdown"],
+            ["OnChange", "(Value: string | { string }) -> any", "nil", "Callback when an option is selected"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Index", "string", "Index of dropdown"],
+            ["Icon", "string?", "Icon of dropdown"],
+            ["Title", "string", "Title of dropdown"],
+            ["Content", "string?", "Additional description"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["Options", "{ OptionType }", "Available options"],
+            ["Selected", "string? | { string }", "Selected option or options"],
+            ["Advanced", "boolean", "Whether to use the advanced dropdown style"],
+            /*["IsSearchBar", "boolean", "Whether to show an option search field"],*/
+            ["IsMulti", "boolean", "Whether multiple options can be selected"],
+            ["AllowNone", "boolean", "Whether selection can be cleared"],
+            ["MaxButtonWidth", "number", "Maximum width of the selection button"],
+            ["ButtonTitle", "string?", "Custom title for the selection button"],
+            ["Width", "number", "Width of dropdown"],
+            ["Padding", "number", "Internal spacing"],
+            ["OnChange", "(Value: string | { string }) -> any", "Callback when an option is selected"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Dropdown:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Dropdown:SetTitle("New dropdown title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Dropdown:SetContent("New dropdown content!")
+    ```
+    <Space />
+    #### Select option
+    <Space />
+    ```luau
+    Dropdown:Select("Blue")
+    ```
+    <Space />
+    #### Refresh options
+    <Space />
+    ```luau
+    Dropdown:Refresh({ "Red", "Green", "Blue" })
+    ```
+</Accordion>
+
+<Space />
+
+## Examples
+
+<Accordion title={<h4>Dropdown with icons and subtitle</h4>}>
+    <Space />
+
+    <Image src="/previews/dropdown/2preview2.png" className="max-w-150" />
+
+    <Space />
+
+    ```luau
+    local PlayersList = Tab:Dropdown({
+        Title = "Select a Player",
+        Options = {
+            {
+                Title = "Roblox",
+                Content = "@Roblox",
+                Icon = WindUI.Creator.Services.Players:GetUserThumbnailAsync(
+                    1,
+                    Enum.ThumbnailType.HeadShot,
+                    Enum.ThumbnailSize.Size180x180
+                ),
+            },
+            {
+                Title = "John Doe",
+                Content = "@John Doe",
+                Icon = WindUI.Creator.Services.Players:GetUserThumbnailAsync(
+                    2,
+                    Enum.ThumbnailType.HeadShot,
+                    Enum.ThumbnailSize.Size180x180
+                ),
+            },
+            {
+                Title = "Jane Doe",
+                Content = "@Jane Doe",
+                Icon = WindUI.Creator.Services.Players:GetUserThumbnailAsync(
+                    3,
+                    Enum.ThumbnailType.HeadShot,
+                    Enum.ThumbnailSize.Size180x180
+                ),
+            },
+        },
+        Selected = "Roblox",
+        OnChange = function(Value) -- Value: "Roblox" | "John Doe" | "Jane Doe"
+            print("Selected: ", Value)
+        end,
+    })
+    ```
+
+</Accordion>
+
+<Accordion title={<h4>Advanced dropdown</h4>}>
+    <Space />
+
+    Unlike a standard one, this dropdown doesn't select options; it simply displays a list of buttons
+
+    <Space />
+
+    <Image src="/previews/dropdown/advanceddropdownpreview2.png" className="max-w-150" />
+
+    <Space/>
+
+    ```luau
+    local AdvancedDropdown = Tabs.SettingsTab:Dropdown({
+        Title = "Advanced dropdown example",
+
+        Advanced = true,
+        ButtonTitle = "Dropdown Example",
+
+        Options = {
+            {
+                Title = "New File",
+                Content = "Create a new file",
+                Icon = "solar:file-text-bold",
+                OnClick = function(CurrentDropdown)
+                    print("Clicked dropdown option: new file")
+                    CurrentDropdown:Close()
+                end,
+            },
+            {
+                Title = "Open file",
+                Content = "Open an existing file",
+                Icon = "solar:folder-bold",
+                OnClick = function(CurrentDropdown)
+                    print("Clicked dropdown option: open file")
+                    CurrentDropdown:Close()
+                end,
+            },
+            {
+                Title = "Save file",
+                Content = "Save the current file",
+                Icon = "solar:diskette-bold",
+                OnClick = function(CurrentDropdown)
+                    print("Clicked dropdown option: save file")
+                    CurrentDropdown:Close()
+                end,
+            },
+            {
+                Title = "Delete file",
+                Content = "Move to trash",
+                Icon = "solar:trash-bin-trash-bold",
+                IconColor = "Red",
+                SelectedIconColor = "Red",
+
+                OnClick = function(CurrentDropdown)
+                    print("Clicked dropdown option: delete file")
+                    CurrentDropdown:Close()
+                end,
+            },
+        },
+
+    })
+    ```
+
+</Accordion>

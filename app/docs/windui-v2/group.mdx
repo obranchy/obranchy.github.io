@@ -1,0 +1,90 @@
+export const metadata = {
+    icon: "rectangle-3-group",
+    title: "Group",
+    description: "Arrange elements together in a horizontal or vertical group",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+import Tabs, { Tab } from "@/components/Tabs";
+
+# Group
+
+Arrange elements together in a horizontal or vertical group
+
+<Space />
+
+<Tabs>
+    <Tab label="Horizontal">
+        ```luau
+        local Group = Tab:Group({
+            Direction = "Horizontal",
+        })
+
+        Group:Button({
+            Title = "First",
+        })
+
+        Group:Button({
+            Title = "Second",
+        })
+
+        -- and it supports other elements
+        ```
+
+        <Space />
+
+        <Image src="/previews/group/horizontalpreview.png" className="max-w-150" />
+    </Tab>
+    <Tab label="Vertical">
+        ```luau
+        local Group = Tab:Group({
+            Direction = "Vertical",
+        })
+
+        Group:Button({
+            Title = "First",
+        })
+
+        Group:Button({
+            Title = "Second",
+        })
+
+        -- and it supports other elements
+        ```
+
+        <Space/>
+
+        <Image src="/previews/group/verticalpreview.png" className="max-w-150" />
+    </Tab>
+
+</Tabs>
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Direction", '"Horizontal" | "Vertical"?', "Vertical", "Arrangement direction of the group's elements"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Direction", '"Horizontal" | "Vertical"', "Arrangement direction of the group's elements"],
+            ["Elements", "{}", "Elements contained in the group"],
+            ["Radius", "number", "Corner radius of the group"],
+        ]}
+
+    />
+
+</Accordion>

@@ -1,0 +1,119 @@
+export const metadata = {
+    icon: "switch-2",
+    title: "Switch",
+    description: "Toggle a boolean value with an interactive switch.",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/switch/preview.png" className="max-w-150" />
+
+<Space />
+
+# Switch
+
+Toggle a boolean value with an interactive switch.
+
+<Space />
+
+```luau
+local Switch = Tab:Switch({
+    Title = "Enable feature",
+    Value = false,
+    EnabledAccentColor = "Yellow", -- color of toggle when enabled (can be removed)
+    OnSwitch = function(Value)
+        print("Enabled:", Value)
+    end,
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon displayed with the switch"],
+            ["Title", "string", '"Title"', "Title text"],
+            ["Content", "string?", "nil", "Additional description"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["IconSize", "number?", "20", "Icon size"],
+            ["TitleColor", "string?", '"ElementTitle"', "Title text color"],
+            ["ContentColor", "string?", '"ElementContent"', "Description text color"],
+            ["Flag", "string?", "nil", "Flag used to save and load the switch value"],
+            ["Value", "boolean?", "false", "Initial switch state"],
+            ["OnSwitch", "((Value: boolean) -> any)?", "nil", "Callback when the switch state changes"],
+            ["IsLabel", "boolean?", "false", "Whether to show an AX enabled/disabled label"],
+            ["EnabledAccentColor", "string?", '"SwitchEnabled"', "Accent color when enabled"],
+            ["DisabledAccentColor", "string?", '"SwitchDisabled"', "Accent color when disabled"],
+            ["EnabledBarColor", "string?", '"SwitchBarEnabled"', "Switch bar color when enabled"],
+            ["DisabledBarColor", "string?", '"SwitchBarDisabled"', "Switch bar color when disabled"],
+            ["EnabledLabelColor", "string?", '"SwitchLabelEnabled"', "AX Label color when enabled"],
+            ["DisabledLabelColor", "string?", '"SwitchLabelDisabled"', "AX Label color when disabled"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Icon", "string?", "Icon displayed with the switch"],
+            ["Title", "string", "Title text"],
+            ["Content", "string?", "Additional description"],
+            ["IconColor", "string", "Icon color"],
+            ["IconSize", "number", "Icon size"],
+            ["TitleColor", "string", "Title text color"],
+            ["ContentColor", "string", "Description text color"],
+            ["Value", "boolean", "Current switch state"],
+            ["OnSwitch", "((Value: boolean) -> any)?", "Callback when the switch state changes"],
+            ["IsLabel", "boolean", "Whether an enabled/disabled label is shown"],
+            ["EnabledAccentColor", "string", "Accent color when enabled"],
+            ["DisabledAccentColor", "string", "Accent color when disabled"],
+            ["EnabledBarColor", "string", "Switch bar color when enabled"],
+            ["DisabledBarColor", "string", "Switch bar color when disabled"],
+            ["EnabledLabelColor", "string", "Label color when enabled"],
+            ["DisabledLabelColor", "string", "Label color when disabled"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Icon
+    <Space />
+    ```luau
+    Switch:SetIcon("lucide:bird")
+    ```
+    <Space />
+    #### Set Title
+    <Space />
+    ```luau
+    Switch:SetTitle("New switch title!")
+    ```
+    <Space />
+    #### Set Content
+    <Space />
+    ```luau
+    Switch:SetContent("New switch content!")
+    ```
+    <Space />
+    #### Set Value
+    <Space />
+    ```luau
+    Switch:Set(true)
+    ```
+    <Space />
+    #### Set Value (Color Only)
+    <Space />
+    ```luau
+    Switch:Set(false, true)
+    ```
+</Accordion>

@@ -1,0 +1,85 @@
+export const metadata = {
+    icon: "photo",
+    title: "Image",
+    description:
+        "Display an image with configurable sizing, scaling, and stroke",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/image/preview.png" className="max-w-150" />
+
+<Space />
+
+# Image
+
+Display an image with configurable sizing, scaling, and stroke
+
+<Space />
+
+```luau
+local Image = Tab:Image({
+    AspectRatio = 16/9, -- x/y
+    Image = WindUI:LoadAsset("https://images.pexels.com/photos/38118567/pexels-photo-38118567.jpeg"),
+    -- or you can use `Image = "rbxassetid://..."`
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Image", "string", "nil", "Image asset or URL to display"],
+            ["AspectRatio", "number?", "nil", "Aspect ratio of the image"],
+            ["Height", "number?", "nil", "Height of the image"],
+            ["ScaleType", '"Crop" | "Stretch"?', '"Crop"', "How the image is scaled to fit"],
+            ["Radius", "number?", "20", "Corner radius of the image"],
+            ["IsStroke", "boolean?", "true", "Whether to show a stroke around the image"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Image", "string", "Image asset or URL being displayed"],
+            ["AspectRatio", "number?", "Aspect ratio of the image"],
+            ["Height", "number?", "Height of the image"],
+            ["ScaleType", '"Crop" | "Stretch"', "How the image is scaled to fit"],
+            ["Radius", "number", "Corner radius of the image"],
+            ["IsStroke", "boolean", "Whether a stroke is shown around the image"],
+            ["ImageFrame", "ImageLabel", "Image frame"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Image
+    <Space />
+    ```luau
+    Image:Set("rbxassetid://987654321")
+    ```
+    <Space />
+    #### Set Aspect Ratio
+    <Space />
+    ```luau
+    Image:SetAspectRatio(4/3)
+    ```
+    <Space />
+    #### Set Height
+    <Space />
+    ```luau
+    Image:SetHeight(200)
+    ```
+</Accordion>

@@ -1,0 +1,79 @@
+export const metadata = {
+    icon: "text-quote",
+    title: "Label",
+    description: "Display styled text with configurable alignment and padding",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/label/preview.png" className="max-w-150" />
+
+<Space />
+
+# Label
+
+Display styled text with configurable alignment and padding
+
+<Space />
+
+```luau
+Tab:Label({
+	Text = "Label example",
+	TextSize = 28,
+	Weight = "SemiBold",
+	IsPadding = true,
+})
+Tab:Label({
+	Text = "Label example",
+	TextColor = "SecondaryForeground",
+	IsPadding = true,
+})
+
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Text", "string", '"Label"', "Text to display"],
+            ["TextSize", "number?", "16", "Text size"],
+            ["TextColor", "string?", '"Foreground"', "Text color"],
+            ["TextXAlignment", '"Left" | "Center" | "Right"?', '"Left"', "Horizontal text alignment"],
+            ["Weight", "string?", '"Regular"', "Font weight"],
+            ["IsPadding", "boolean?", "false", "Whether to add padding around the label"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Text", "string", "Text displayed by the label"],
+            ["TextSize", "number?", "Text size"],
+            ["TextColor", "string?", "Text color"],
+            ["TextXAlignment", '"Left" | "Center" | "Right"?', "Horizontal text alignment"],
+            ["Weight", "string?", "Font weight"],
+            ["IsPadding", "boolean", "Whether padding is applied around the label"],
+            ["LabelFrame", "TextLabel?", "Label text frame"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Set Text
+    <Space />
+    ```luau
+    Label:Set("Updated label text")
+    ```
+</Accordion>

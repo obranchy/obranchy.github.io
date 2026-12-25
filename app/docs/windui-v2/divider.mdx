@@ -1,0 +1,51 @@
+export const metadata = {
+    icon: "square-grid-3x1-below-line-grid-1x2",
+    title: "Divider",
+    description: "Add a visual divider to separate content",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+
+<Image src="/previews/divider/preview.png" className="max-w-150" />
+
+<Space />
+
+# Space
+
+Add a visual divider to separate content
+
+<Space />
+
+```luau
+Tab:Divider()
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Height", "number?", "1", "Height of the divider"],
+            ["IsPadding", "boolean?", "false", "Side padding of the divider"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Height", "number", "Height of the divider"],
+            ["IsPadding", "boolean", "Side padding of the divider"],
+        ]}
+
+    />
+
+</Accordion>
