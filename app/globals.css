@@ -7,6 +7,8 @@
     --foreground: #171717;
     --foreground2: rgba(60, 60, 67, 0.65);
 
+    --background3: #f2f2f7;
+
     --tab-default: #3c3c4399;
     --tab-selected: #000000;
 
@@ -26,6 +28,7 @@
 
     --red: #ff383c;
     --orange: #ff8d28;
+    --yellow: #ffcc00;
     --green: #34c759;
     --blue: #0088ff;
     --indigo: #6155f5;
@@ -39,6 +42,8 @@
     --color-background2: var(--background2);
     --color-foreground: var(--foreground);
     --color-foreground2: var(--foreground2);
+
+    --color-background3: var(--background3);
 
     --color-secondary: var(--secondary);
     --color-tertiary: var(--tertiary);
@@ -57,6 +62,7 @@
 
     --color-red: var(--red);
     --color-orange: var(--orange);
+    --color-yellow: var(--yellow);
     --color-green: var(--green);
     --color-blue: var(--blue);
     --color-indigo: var(--indigo);
@@ -70,6 +76,8 @@
     --background2: #1c1c1e;
     --foreground: #ededed;
     --foreground2: rgba(235, 235, 245, 0.7);
+
+    --background3: #000000;
 
     --tab-default: #ebebf5b3;
     --tab-selected: #ffffff;
@@ -90,6 +98,7 @@
 
     --red: #ff4245;
     --orange: #ff9230;
+    --yellow: #ffd600;
     --green: #30d158;
     --blue: #0091ff;
     --indigo: #6d7cff;
