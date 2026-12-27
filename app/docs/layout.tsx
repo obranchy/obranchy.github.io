@@ -46,6 +46,7 @@ import VialViewfinder from "@/components/icons/vial.viewfinder";
 import Keyboard from "@/components/icons/keyboard";
 import PaintBucketClassic from "@/components/icons/paint.bucket.classic";
 import MacwindowStack from "@/components/icons/macwindow.stack";
+import Bell from "@/components/icons/bell";
 //
 
 const pageIcons: Record<string, typeof MacWindowOnRectangle> = {
@@ -77,6 +78,7 @@ const pageIcons: Record<string, typeof MacWindowOnRectangle> = {
     keyboard: Keyboard,
     "paint-bucket-classic": PaintBucketClassic,
     "macwindow-stack": MacwindowStack,
+    bell: Bell,
 };
 
 const categorySeparator = /^---(.+)---$/;

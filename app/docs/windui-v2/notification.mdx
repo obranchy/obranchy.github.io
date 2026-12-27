@@ -1,0 +1,160 @@
+export const metadata = {
+    icon: "bell",
+    title: "Notification",
+    description: "Show a timed notification with optional actions.",
+};
+
+import Space from "@/components/Space";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+import { Image } from "@/components/Image";
+import Tabs, { Tab } from "@/components/Tabs";
+
+<Image src="/previews/notification/preview.png" className="max-w-150" />
+
+<Space />
+
+# Notification
+
+Show a timed notification with optional actions.
+
+<Space />
+
+<Tabs>
+    <Tab label="Short">
+        ```luau
+        local Notification = WindUI:Notification({
+            Title = "Notification",
+            Duration = 5,
+            DurationColor = "Yellow",
+        })
+        ```
+    </Tab>
+    <Tab label="Full">
+        ```luau
+        local Notification = WindUI:Notification({
+			Title = "Notification",
+            Icon = "solar:bell-bold",
+			CanClose = false,
+			Content = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam consequat bibendum metus, blandit commodo velit commodo eget. Suspendisse sed mi eget dolor luctus rhoncus.",
+            IconColor = "Yellow",
+			Actions = {
+				{
+					Title = "Button 1",
+					OnClick = function(CurrentNotification)
+						CurrentNotification:Hide() -- closes the notif
+					end,
+				},
+				{
+					Title = "Button 2",
+					AccentColor = "Yellow",
+					TitleColor = "Black",
+					OnClick = function(CurrentNotification)
+						CurrentNotification:Hide() -- closes the notif
+					end,
+				},
+			},
+		})
+        ```
+    </Tab>
+</Tabs>
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon displayed with the notification"],
+            ["Title", "string", '"Notification"', "Notification title"],
+            ["Content", "ContentProp", "nil", "Notification content"],
+            ["Actions", "{ ActionPropertiesType }?", "{}", "Optional notification action buttons"],
+            ["Duration", "number?", "nil", "How long the notification is displayed"],
+            ["Radius", "number?", "24", "Notification corner radius"],
+            ["IsFlat", "boolean?", "false", "Whether to use flat styling"],
+            ["CanClose", "boolean?", "true", "Whether the notification can be closed manually"],
+            ["BackgroundColor", "string?", '"Notification"', "Notification background color"],
+            ["DurationColor", "string?", '"NotificationDuration"', "Notification duration indicator color"],
+            ["IconColor", "string?", '"NotificationIcon"', "Icon color"],
+            ["TitleColor", "string?", '"NotificationTitle"', "Title text color"],
+            ["ContentColor", "string?", '"NotificationContent"', "Content text color"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["ID", "number", "Notification identifier"],
+            ["Icon", "string?", "Notification icon"],
+            ["Title", "string", "Notification title"],
+            ["Content", "ContentProp", "Notification content"],
+            ["Actions", "{ ActionPropertiesType }", "Notification action buttons"],
+            ["Duration", "number?", "How long the notification is displayed"],
+            ["Radius", "number", "Notification corner radius"],
+            ["IsFlat", "boolean", "Whether flat styling is used"],
+            ["CanClose", "boolean", "Whether the notification can be closed manually"],
+            ["BackgroundColor", "string", "Notification background color"],
+            ["DurationColor", "string", "Notification duration indicator color"],
+            ["IconColor", "string", "Icon color"],
+            ["TitleColor", "string", "Title text color"],
+            ["ContentColor", "string", "Content text color"],
+        ]}
+
+    />
+
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Show
+    <Space />
+    ```luau
+    Notification:Show()
+    ```
+    <Space />
+    #### Hide
+    <Space />
+    ```luau
+    Notification:Hide()
+    ```
+</Accordion>
+
+<Space />
+
+---
+
+<Space />
+
+<Accordion title={<code>ActionPropertiesType</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Action icon"],
+            ["Title", "string?", "nil", "Action title"],
+            ["AccentColor", "string?", '"Blue"', "Action background color"],
+            ["TitleColor", "string?", '"Foreground"', "Action title color"],
+            ["IconColor", "string?", '"Foreground"', "Action icon color"],
+            ["IconSize", "number?", "17", "Action icon size"],
+            [
+                "FlatMode",
+                "boolean?",
+                "false",
+                "Whether the action uses flat styling",
+            ],
+            ["IsBlur", "boolean?", "false", "Whether the action uses blur"],
+            ["Radius", "number?", "18", "Action corner radius"],
+            ["PaddingX", "number?", "6", "Horizontal action padding"],
+            [
+                "OnClick",
+                "(() -> nil)?",
+                "nil",
+                "Callback when the action is clicked",
+            ],
+        ]}
+    />
+</Accordion>
