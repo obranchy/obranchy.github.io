@@ -8,7 +8,6 @@ function extractCodeAndLang(src: ReactNode): { rawCode: string; lang: string } {
         return { rawCode: src, lang: "luau" };
     }
 
-    // MDX оборачивает содержимое <pre> в элемент <code> с пропсами children и className
     if (isValidElement(src)) {
         const props = src.props as {
             children?: ReactNode;
@@ -42,7 +41,6 @@ export default async function Code({
 }) {
     const { rawCode, lang } = extractCodeAndLang(src);
 
-    // Убираем возможный лишний перенос строки в конце, который часто добавляет MDX
     const cleanCode = rawCode.replace(/\n$/, "");
 
     const html = cleanCode
@@ -56,7 +54,7 @@ export default async function Code({
         <div className="flex flex-col w-full! relative flex-1">
             <CopyCodeButton text={cleanCode} />
             <Squircle radius={21} clip={true} color="var(--background2)">
-                <div className="md:text-sm! text-xs min-h-10.5 overflow-x-scroll w-full! relative md:py-2.75 py-3.25 px-3.75 pr-12! [&_pre]:bg-transparent!">
+                <div className="md:text-sm! text-xs min-h-10.5 overflow-x-scroll [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] w-full! relative md:py-2.75 py-3.25 px-3.75 pr-12! [&_pre]:bg-transparent!">
                     {!html ? (
                         <pre>{src}</pre>
                     ) : (

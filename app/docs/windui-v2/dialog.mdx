@@ -1,0 +1,270 @@
+export const metadata = {
+    icon: "macwindow-stack",
+    title: "Dialog",
+    description: "A modal dialog for displaying focused content and actions",
+    image: "/previews/dialog/preview.png",
+};
+
+import Tabs, { Tab } from "@/components/Tabs";
+import Space from "@/components/Space";
+import { Image } from "@/components/Image";
+import Accordion from "@/components/Accordion";
+import Table from "@/components/Table";
+
+<Image src="/previews/dialog/preview.png" className="max-w-150" />
+
+<Space />
+
+# Dialog
+
+A modal dialog for displaying focused content and actions
+
+<Space />
+
+```luau
+local Dialog = Window:Dialog({
+    Title = "Dialog example",
+    Content = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean tincidunt auctor risus eu volutpat. Nam bibendum lorem eget nisl viverra, quis ullamcorper sapien mollis.",
+    Actions = {
+        {
+            Title = "Button 1",
+        },
+        {
+            Title = "Button 2",
+            AccentColor = "Yellow",
+            TitleColor = "Black",
+        },
+    },
+})
+:Open()
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Icon displayed with the dialog"],
+            ["Title", "string", '"Dialog"', "Dialog title"],
+            ["Content", "string?", "nil", "Dialog content"],
+            ["Width", "number?", "225", "Dialog width"],
+            ["IconColor", "string?", '"StretchButtonIcon"', "Icon color"],
+            [
+                "Actions",
+                "{ ActionPropertiesType }",
+                "{}",
+                "Buttons displayed in the dialog",
+            ],
+            [
+                "ActionsDirection",
+                '"Horizontal" | "Vertical"',
+                '"Horizontal"',
+                "Direction used to arrange the action buttons",
+            ],
+        ]}
+    />
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Index", "string", "Dialog index"],
+            ["Icon", "string?", "Dialog icon"],
+            ["Title", "string", "Dialog title"],
+            ["Content", "string?", "Dialog content"],
+            ["Width", "number", "Dialog width"],
+            ["Actions", "{ ActionPropertiesType }", "Dialog action buttons"],
+            [
+                "ActionsDirection",
+                '"Horizontal" | "Vertical"',
+                "Direction used to arrange the action buttons",
+            ],
+            ["IconColor", "string", "Icon color"],
+            ["Opened", "boolean", "Whether the dialog is open"],
+            ["Padding", "number", "Dialog internal spacing"],
+        ]}
+    />
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Open
+    <Space />
+    ```luau 
+    Dialog:Open()
+    ```
+    <Space />
+
+    #### Close
+    <Space />
+    ```luau
+    Dialog:Close()
+    ```
+
+</Accordion>
+
+<Space />
+
+---
+
+<Space />
+
+<Image src="/previews/dialog/advancedpreview.png" className="max-w-150" />
+
+<Space />
+
+# Advanced Dialog
+
+The same dialog, with the ability to create elements inside it
+
+<Space />
+
+```luau
+local AdvancedDialog = Window:AdvancedDialog({
+    Title = "Advanced dialog",
+    CanClose = true,
+    Size = Vector2.new(360, 300),
+    Actions = {
+        {
+            Title = "Some button",
+        },
+        {
+            Title = "Some button 2",
+            AccentColor = "Yellow",
+            TitleColor = "Black",
+        },
+    },
+})
+:Open()
+
+AdvancedDialog:Switch({
+    Title = "Switch",
+})
+
+AdvancedDialog:Slider({
+    Title = "Slider",
+})
+```
+
+<Space />
+
+<Accordion title={<code>Properties</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "string?", "nil", "Dialog icon"],
+            ["IconColor", "string?", '"SecondaryForeground"', "Icon color"],
+            ["Title", "string?", "nil", "Dialog title"],
+            ["Size", "Vector2?", "Vector2.new(370, 300)", "Dialog size"],
+            ["BackgroundColor", "string?", '"Background"', "Dialog background color"],
+            ["CanClose", "boolean?", "false", "Whether the dialog can be closed"],
+            [
+                "Actions",
+                "{ ActionPropertiesType }?",
+                "{}",
+                "Optional dialog action buttons",
+            ],
+            [
+                "ActionsDirection",
+                '"Horizontal" | "Vertical"',
+                '"Horizontal"',
+                "Direction used to arrange the action buttons",
+            ],
+            [
+                "ActionsSeparated",
+                "boolean?",
+                "false",
+                "Whether action buttons are visually separated",
+            ],
+        ]}
+    />
+</Accordion>
+<Accordion title={<code>API</code>}>
+    <Table
+        type="api"
+        content={[
+            ["Title", "Type", "Description"],
+            ["Index", "string", "Dialog index"],
+            ["Icon", "string?", "Dialog icon"],
+            ["IconColor", "string", "Icon color"],
+            ["Title", "TitleProp?", "Dialog title"],
+            ["Size", "Vector2", "Dialog size"],
+            ["CanClose", "boolean", "Whether the dialog can be closed"],
+            ["Actions", "{ ActionPropertiesType }", "Dialog action buttons"],
+            [
+                "ActionsDirection",
+                '"Horizontal" | "Vertical"',
+                "Direction used to arrange the action buttons",
+            ],
+            [
+                "ActionsSeparated",
+                "boolean",
+                "Whether action buttons are visually separated",
+            ],
+            ["Opened", "boolean", "Whether the dialog is open"],
+            ["Padding", "number", "Dialog internal spacing"],
+            ["BackgroundColor", "string", "Dialog background color"],
+            ["OnOpen", "SignalNewType", "Signal fired when the dialog opens"],
+            ["OnOpenFuncs", "{}", "Callbacks registered for the open signal"],
+            ["Elements", "{}", "Elements contained in the dialog"],
+            ["ContentFrame", "Frame", "Frame that contains dialog content"],
+        ]}
+    />
+</Accordion>
+<Accordion title={<code>Methods</code>}>
+    <Space />
+    #### Open
+    <Space />
+    
+    ```luau 
+    AdvancedDialog:Open()
+    ```
+
+    <Space />
+    #### Close
+    <Space />
+
+    ```luau
+    AdvancedDialog:Close()
+    ```
+
+</Accordion>
+
+<Space />
+
+---
+
+<Space />
+
+<Accordion title={<code>ActionPropertiesType</code>}>
+    <Table
+        type="types"
+        content={[
+            ["Title", "Type", "Default", "Description"],
+            ["Icon", "IconProp?", "", "Action icon"],
+            ["Title", "TitleProp?", "", "Action title"],
+            ["AccentColor", "string?", "", "Action background color"],
+            ["TitleColor", "string?", "", "Action title color"],
+            ["IconColor", "string?", "", "Action icon color"],
+            ["IconSize", "number?", "", "Action icon size"],
+            [
+                "FlatMode",
+                "boolean?",
+                "",
+                "Whether the action uses flat styling",
+            ],
+            ["IsBlur", "boolean?", "", "Whether the action uses blur"],
+            ["Radius", "number?", "", "Action corner radius"],
+            ["PaddingX", "number?", "", "Horizontal action padding"],
+            [
+                "OnClick",
+                "(() -> nil)?",
+                "",
+                "Callback when the action is clicked",
+            ],
+        ]}
+    />
+</Accordion>

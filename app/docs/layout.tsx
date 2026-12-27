@@ -45,6 +45,7 @@ import Switch2 from "@/components/icons/switch.2";
 import VialViewfinder from "@/components/icons/vial.viewfinder";
 import Keyboard from "@/components/icons/keyboard";
 import PaintBucketClassic from "@/components/icons/paint.bucket.classic";
+import MacwindowStack from "@/components/icons/macwindow.stack";
 //
 
 const pageIcons: Record<string, typeof MacWindowOnRectangle> = {
@@ -75,6 +76,7 @@ const pageIcons: Record<string, typeof MacWindowOnRectangle> = {
     "vial-viewfinder": VialViewfinder,
     keyboard: Keyboard,
     "paint-bucket-classic": PaintBucketClassic,
+    "macwindow-stack": MacwindowStack,
 };
 
 const categorySeparator = /^---(.+)---$/;
@@ -250,7 +252,7 @@ export default function DocsLayout({
                 className="docs-sidebar-overlay fixed top-0 left-0 inset-0 bg-black/60 z-60 md:hidden transition-opacity duration-200 pointer-events-none"
                 style={{
                     opacity: isSidebarOpen ? "1" : "0",
-                    pointerEvents: isSidebarOpen ? "inherit" : "none",
+                    // pointerEvents: isSidebarOpen ? "inherit" : "none",
                 }}
                 onClick={() => setSidebarOpen(false)}
             ></span>
@@ -264,14 +266,16 @@ export default function DocsLayout({
                 }}
             >
                 {/* topbar */}
-                <div className="absolute top-0 left-0 flex flex-row items-center justify-between w-full h-16 p-4.5 md:pr-0 z-50">
+                <div className="absolute top-0 left-0 flex flex-row items-center justify-between w-full h-16 p-4.5 md:pr-0 z-50 backdrop-blur-lg">
                     {/* <ProgressiveBlur
                         backgroundColor="var(--background)"
                         className="h-full! bottom-0"
                         blurAmount="10px"
                     /> */}
 
-                    <span className="text-lg font-medium text-foreground select-none z-10"></span>
+                    <span className="text-lg font-medium text-foreground select-none z-10 px-1.5">
+                        {currentTree.name}
+                    </span>
 
                     <div className="flex flex-row items-center justify-center md:hidden!">
                         <Button
@@ -404,14 +408,14 @@ export default function DocsLayout({
             >
                 {/* topbar */}
                 <div
-                    className="fixed top-0 left-0 flex flex-row items-center w-full h-16 max-md:pl-4.5! max-lg:pr-4.5!  z-50  ease-in-out"
+                    className="fixed top-0 right-0 flex flex-row items-center w-full h-16  z-50 max-md:pl-0! max-lg:pr-0! ease-in-out"
                     style={{
                         paddingLeft: isSidebarOpen
                             ? `${sidebarWidth}px`
-                            : `18px`,
+                            : `0px`,
                         paddingRight: isSidebarRightOpen
                             ? `${sidebarWidth}px`
-                            : `18px`,
+                            : `0px`,
                         transition: isSidebarReady
                             ? "padding-left 0.2s, padding-right 0.2s"
                             : "",
@@ -422,7 +426,7 @@ export default function DocsLayout({
                         className={`h-full! w-full bottom-0 z-10`}
                         blurAmount="10px"
                     /> */}
-                    <div className="w-full! h-full! relative flex flex-row items-center justify-between backdrop-blur-lg">
+                    <div className="w-full! h-full! relative flex flex-row items-center justify-between backdrop-blur-lg max-md:pl-4.5! max-lg:pr-4.5!">
                         <div
                             className="docs-sidebar-toggle flex flex-row items-center justify-start transition-transform duration-200 ease-in-out absolute z-90 max-md:translate-0! md:hidden"
                             style={{
@@ -507,7 +511,7 @@ export default function DocsLayout({
                         </div>
 
                         <div
-                            className=" text-[20px] max-sm:text-[18px] font-semibold text-foreground z-10 w-full h-full absolute top-0 left-0 flex flex-row items-center justify-start px-4.5 max-md:pl-13 gap-3"
+                            className=" text-[20px] max-sm:text-[18px] font-semibold text-foreground z-10 w-full h-full absolute top-0 left-0 flex flex-row items-center justify-start px-4.5 max-md:pl-17.5 gap-3"
                             // style={{
                             //     paddingInline: isSidebarOpen
                             //         ? "19px"
@@ -544,7 +548,7 @@ export default function DocsLayout({
                                 color="var(--background2)"
                                 size="sm"
                                 className="h-10 text-[17px] font-semibold"
-                                href={previousPage}
+                                href={`../${previousPage}`}
                             >
                                 <ChevronLeft className="size-5" />
                                 <span className="pr-1">
@@ -562,7 +566,7 @@ export default function DocsLayout({
                                 color="var(--background2)"
                                 size="sm"
                                 className="h-10 text-[17px] font-semibold"
-                                href={nextPage}
+                                href={`../${nextPage}`}
                             >
                                 <span className="pl-1">
                                     {pageMeta[projectName]?.[nextPage].title}
