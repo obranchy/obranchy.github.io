@@ -104,6 +104,11 @@ export const pageMeta: Record<string, Record<string, PageMeta>> = {
       "description": "Display styled text with configurable alignment and padding",
       "image": "/previews/label/preview.png"
     },
+    "notification": {
+      "icon": "bell",
+      "title": "Notification",
+      "description": "Show a timed notification with optional actions."
+    },
     "page": {
       "title": "page"
     },
