@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { trees } from "../../trees";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 ///
 const projectName = "windui-v2";
@@ -26,11 +26,24 @@ export async function generateMetadata({
         return {};
     }
 
-    const { _, metadata } = await import(`../${slug}.mdx`);
+    const { metadata } = await import(`../${slug}.mdx`);
 
     return {
         title: metadata?.title,
         description: metadata?.description,
+        ...(metadata?.image && {
+            openGraph: {
+                title: metadata.title,
+                description: metadata.description,
+                images: [metadata.image],
+            },
+            twitter: {
+                card: "summary_large_image",
+                title: metadata.title,
+                description: metadata.description,
+                images: [metadata.image],
+            },
+        }),
     };
 }
 

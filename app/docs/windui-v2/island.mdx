@@ -3,6 +3,7 @@ export const metadata = {
     title: "Island",
     description:
         "An interactive pill-shaped screen cutout that expands to display live alerts",
+    image: "/previews/island/preview.png",
 };
 
 import { Preview } from "@/components/Preview";
@@ -15,6 +16,7 @@ import Accordion from "@/components/Accordion";
 import SmallDesc from "@/components/SmallDesc";
 import Badge from "@/components/Badge";
 import Tabs, { Tab } from "@/components/Tabs";
+import { SolarDangerCircleBold } from "@/components/icons/SolarDangerCircleBold";
 
 <Image src="/previews/island/preview.png" className="max-w-150" />
 
@@ -31,6 +33,7 @@ An interactive pill-shaped screen cutout that expands to display live alerts
 
 {/* prettier-ignore */}
 <span className="text-[color-mix(in_oklab,var(--red),var(--foreground)_8%)] font-medium">This element and this page is unfinished and will be further developed later</span>
+
 <Space />
 
 <Tabs>
@@ -190,9 +193,18 @@ ExampleActivity = WindUI.Island:Activity({
 
 <Space />
 
+{/* prettier-ignore */}
+<span className="text-[color-mix(in_oklab,var(--yellow),var(--foreground)_8%)] font-medium flex flex-row items-center gap-2"><SolarDangerCircleBold className="size-6"/> The text might scale incorrectly, as this is an issue with the Roblox GUI engine</span>
+
+<Space />
+
 ## Examples
 
 <Accordion title={<h3>Timer</h3>}>
+    <Space />
+    <Image src="/previews/island/islandpreviewtimer.png" className="max-w-150" />
+    <Space />
+    <Image src="/previews/island/islandpreviewtimeropened.png" className="max-w-150" />
     <Space />
     ```luau
     local function CreateTimer(Time) 

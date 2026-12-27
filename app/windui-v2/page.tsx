@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import Navbar from "@/components/Navbar";
@@ -74,7 +75,7 @@ export default function WindUIV2() {
                                 </div>
                             </div>
 
-                            <div className="flex flex-col w-full px-4.5 pt-[calc(72px+10px)] pb-4.5 gap-3 h-full! overflow-y-scroll z-10">
+                            <div className="flex flex-col w-full px-4.5 pt-20.5 pb-4.5 gap-3 h-full! overflow-y-scroll z-10">
                                 {Navigations.map((Navigation, Key) => (
                                     <Link
                                         key={Key}
@@ -119,7 +120,7 @@ export default function WindUIV2() {
                         </Button>
                     </div>
                 </section>
-                <section className="h-auto p-4.5 lg:px-[20%] flex flex-col items-start justify-center gap-4.5 w-full bg-background2">
+                <section className="h-auto p-4.5 lg:px-[20%] flex flex-col items-start justify-center gap-4.5 w-full bg-background2/75">
                     <h3>Features</h3>
 
                     {features.map((feature, key) => (
@@ -161,26 +162,30 @@ export default function WindUIV2() {
                         </div>
                     ))}
                 </section>
-                <section className="h-auto  flex flex-col items-start justify-center -space-y-4.5 w-full">
+                <section className="h-auto relative flex flex-col items-start justify-center -space-y-4.5 w-full">
                     <h3 className=" p-4.5 lg:px-[20%]">Preview</h3>
 
                     <div className="flex flex-row gap-4.5 overflow-x-scroll w-full p-4.5 lg:px-[20%]">
                         {previews.map((preview, Key) => (
                             <div
                                 key={Key}
-                                className="shrink-0 flex flex-col w-auto"
+                                className="shrink-0 flex flex-col w-100"
                             >
                                 <Squircle
-                                    className="w-auto h-auto flex flex-row items-center justify-center"
+                                    className="w-full h-full flex flex-row items-center justify-center text-lg font-medium text-foreground2"
                                     color="var(--background2)"
                                     radius={24}
-                                    //cornerSmoothing={0.6}
+                                    clip={true}
                                 >
-                                    <img
-                                        src={preview.image}
-                                        alt=""
-                                        className="h-55 w-auto lg:h-50 z-10 rounded-3xl"
-                                    />
+                                    {preview.image ? (
+                                        <img
+                                            src={preview.image}
+                                            alt=""
+                                            className="h-55 w-full lg:h-50 z-10 rounded-3xl object-cover"
+                                        />
+                                    ) : (
+                                        <span>Soon</span>
+                                    )}
                                 </Squircle>
                                 <div className="flex flex-row items-center justify-start px-3.5 py-3 font-medium text-[17px]">
                                     {preview.title}
@@ -188,22 +193,33 @@ export default function WindUIV2() {
                             </div>
                         ))}
                     </div>
+                    <span className="pointer-events-none absolute top-0 left-0 h-full w-4.5 bg-linear-to-r from-background3 to-transparent z-20"></span>
+                    <span className="pointer-events-none absolute top-0 right-0 h-full w-4.5 bg-linear-to-r to-background3 from-transparent z-20"></span>
                 </section>
-                <section className="h-auto  flex flex-col items-center justify-center -space-y-12 w-full bg-background2">
+                <section className="h-auto  flex flex-col items-center justify-center -space-y-12 w-full bg-background2/75">
                     <h1 className="p-12! lg:px-[20%] text-center">
                         Try it right now!
                     </h1>
 
-                    <img
-                        src="/previews/window-light.png"
-                        alt="Window"
-                        className="w-full p-0 lg:px-[20%] dark:hidden"
-                    />
-                    <img
+                    <div className="p-4 mt-6 mb-1 relative">
+                        <Squircle clip={true} radius={24}>
+                            <img
+                                src="/wallpapers/baseplate.png"
+                                alt="Background"
+                                className="w-full lg:h-120 sm:h-100 h-60 object-cover"
+                            />
+                            <img
+                                src="/window/preview.png"
+                                alt="Window"
+                                className="absolute top-1/2 left-1/2 -translate-1/2 h-full! object-cover"
+                            />
+                        </Squircle>
+                    </div>
+                    {/* <img
                         src="/previews/window-dark.png"
                         alt="Window"
                         className="w-full p-0 lg:px-[20%] hidden dark:block"
-                    />
+                    /> */}
 
                     <div className=" p-12 lg:px-[20%] flex flex-row items-center justify-center gap-2">
                         <Button

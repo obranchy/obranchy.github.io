@@ -1,14 +1,14 @@
 export default [
     {
         title: "Island",
-        image: "/previews/island.png",
-    },
-    {
-        title: "Themes",
-        image: "/previews/themes.png",
+        image: "/previews/island/preview.png",
     },
     {
         title: "Key system",
-        image: "/previews/keysystem.png",
+        image: "/previews/keysystem/preview.png",
+    },
+    {
+        title: "Themes",
+        image: "",
     },
 ];

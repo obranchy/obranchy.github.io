@@ -2,10 +2,12 @@ export const metadata = {
     icon: "cube",
     title: "Types",
     description: "Autocomplete and types check",
+    image: "/previews/types/result.png",
 };
 
 import { Image } from "@/components/Image";
 import Space from "@/components/Space";
+import { SolarDangerCircleBold } from "@/components/icons/SolarDangerCircleBold";
 
 # Autocomplete and types check
 
@@ -63,3 +65,8 @@ rojo sourcemap default.project.json --output sourcemap.json --watch
 #### Result
 
 <Image src="/previews/types/result.png" className="max-w-190" />
+
+<Space />
+
+{/* prettier-ignore */}
+<span className="text-[color-mix(in_oklab,var(--yellow),var(--foreground)_8%)] font-medium flex flex-row items-center gap-2"><SolarDangerCircleBold className="size-6"/> Keep in mind that to run the script as an exploit, you must remove `local Types = ...` and `: Types.LibraryType` from the beginning of the code</span>

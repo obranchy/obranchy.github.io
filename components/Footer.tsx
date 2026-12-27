@@ -58,12 +58,13 @@ export function Footer() {
 
                             <div className="flex flex-col gap-1.75 cursor-pointer">
                                 {Items.map((Data, key) => (
-                                    <p
+                                    <a
                                         key={key}
-                                        className="font-normal text-[15px] text-foreground2 hover:underline"
+                                        href={Data.href}
+                                        className={`font-normal text-[15px] text-foreground2 hover:underline ${"isBlocked" in Data && Data.isBlocked ? "pointer-events-none opacity-50" : ""}`}
                                     >
                                         {Data.title}
-                                    </p>
+                                    </a>
                                 ))}
                             </div>
                         </div>

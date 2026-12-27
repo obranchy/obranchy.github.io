@@ -1,4 +1,5 @@
 {
+    "name": "WindUI V2",
     "pages": [
         "introduction",
         "themes",
@@ -7,6 +8,7 @@
         "tab",
         "tag",
         "keysystem",
+        "dialog",
         "island",
         "---Elements---",
         "accordion",
