@@ -18,6 +18,7 @@ const InterSans = Inter({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://obranchy.github.io"),
     title: "Branchy",
     description: "a website for .ftgs' projects",
     icons: {
