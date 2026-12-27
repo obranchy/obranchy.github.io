@@ -166,9 +166,10 @@ export default function DocsLayout({
     children: React.ReactNode;
 }) {
     const pathname = usePathname();
-    const projectName = pathname.split("/")[2];
-    const pageName = pathname.split("/")[3];
-    const base = "/" + pathname.split("/").slice(1, 3).join("/");
+    const pathSegments = pathname.split("/").filter(Boolean);
+    const projectName = pathSegments[1];
+    const pageName = pathSegments[2];
+    const base = "/" + pathSegments.slice(0, 2).join("/");
 
     const currentTree = trees[projectName];
     const meta = pageMeta[projectName]?.[pageName];
