@@ -107,7 +107,8 @@ export const pageMeta: Record<string, Record<string, PageMeta>> = {
     "notification": {
       "icon": "bell",
       "title": "Notification",
-      "description": "Show a timed notification with optional actions."
+      "description": "Show a timed notification with optional actions.",
+      "image": "/previews/notification/preview.png"
     },
     "page": {
       "title": "page"
