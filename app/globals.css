@@ -79,6 +79,8 @@
 
     --background3: #000000;
 
+    --sidebar-background: #000;
+
     --tab-default: #ebebf5b3;
     --tab-selected: #ffffff;
 
@@ -104,6 +106,12 @@
     --indigo: #6d7cff;
 
     --border: #f7f7ff08;
+}
+
+@media (width < 48rem) {
+    :root {
+        --sidebar-background: var(--background2);
+    }
 }
 
 body {
@@ -338,4 +346,108 @@ ul li {
             calc(var(--grid-pattern-size, 40px) * var(--grid-pattern-major, 5)),
         var(--grid-pattern-size, 40px) calc(var(--grid-pattern-size, 40px) / 4),
         calc(var(--grid-pattern-size, 40px) / 4) var(--grid-pattern-size, 40px);
+}
+
+/*  */
+
+.progressive-blur {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.progressive-blur__layer,
+.progressive-blur > :is(span, div) {
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+    -webkit-backdrop-filter: blur(var(--progressive-blur));
+    backdrop-filter: blur(var(--progressive-blur));
+    -webkit-mask-image: var(--progressive-blur-mask);
+    mask-image: var(--progressive-blur-mask);
+}
+
+.progressive-blur__layer--1,
+.progressive-blur > :is(span, div):nth-child(1) {
+    --progressive-blur: 1px;
+    --progressive-blur-mask: linear-gradient(
+        rgb(0 0 0) 0%,
+        rgb(0 0 0 / 90%) 20%,
+        rgb(0 0 0 / 65%) 40%,
+        rgb(0 0 0 / 35%) 60%,
+        rgb(0 0 0 / 10%) 80%,
+        rgb(0 0 0 / 0%) 100%
+    );
+}
+
+.progressive-blur__layer--2,
+.progressive-blur > :is(span, div):nth-child(2) {
+    --progressive-blur: 2px;
+    --progressive-blur-mask: linear-gradient(
+        rgb(0 0 0) 0%,
+        rgb(0 0 0 / 90%) 16%,
+        rgb(0 0 0 / 65%) 32%,
+        rgb(0 0 0 / 35%) 48%,
+        rgb(0 0 0 / 10%) 64%,
+        rgb(0 0 0 / 0%) 80%
+    );
+}
+
+.progressive-blur__layer--3,
+.progressive-blur > :is(span, div):nth-child(3) {
+    --progressive-blur: 4px;
+    --progressive-blur-mask: linear-gradient(
+        rgb(0 0 0) 0%,
+        rgb(0 0 0 / 90%) 12%,
+        rgb(0 0 0 / 65%) 24%,
+        rgb(0 0 0 / 35%) 36%,
+        rgb(0 0 0 / 10%) 48%,
+        rgb(0 0 0 / 0%) 60%
+    );
+}
+
+.progressive-blur__layer--4,
+.progressive-blur > :is(span, div):nth-child(4) {
+    --progressive-blur: 6px;
+    --progressive-blur-mask: linear-gradient(
+        rgb(0 0 0) 0%,
+        rgb(0 0 0 / 90%) 9%,
+        rgb(0 0 0 / 65%) 18%,
+        rgb(0 0 0 / 35%) 27%,
+        rgb(0 0 0 / 10%) 36%,
+        rgb(0 0 0 / 0%) 45%
+    );
+}
+
+.progressive-blur__shade,
+.progressive-blur > :is(span, div).progressive-blur__shade {
+    position: absolute;
+    inset: 0;
+    background: var(--background);
+    opacity: 0.6;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: linear-gradient(
+        rgb(0 0 0) 0%,
+        rgb(0 0 0 / 90%) 20%,
+        rgb(0 0 0 / 65%) 40%,
+        rgb(0 0 0 / 35%) 60%,
+        rgb(0 0 0 / 10%) 80%,
+        rgb(0 0 0 / 0%) 100%
+    );
+    mask-image: linear-gradient(
+        rgb(0 0 0) 0%,
+        rgb(0 0 0 / 90%) 20%,
+        rgb(0 0 0 / 65%) 40%,
+        rgb(0 0 0 / 35%) 60%,
+        rgb(0 0 0 / 10%) 80%,
+        rgb(0 0 0 / 0%) 100%
+    );
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .progressive-blur__layer,
+    .progressive-blur > :is(span, div) {
+        display: none;
+    }
 }

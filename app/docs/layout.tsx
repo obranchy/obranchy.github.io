@@ -261,7 +261,7 @@ export default function DocsLayout({
             ></span>
             {/* sidebar left */}
             <div
-                className="docs-sidebar p-0 bg-black max-md:bg-background2 h-full fixed z-50 max-md:z-999! transition-transform duration-200 ease-in-out"
+                className="docs-sidebar p-0 bg-black max-md:bg-background2 h-full fixed z-500 max-md:z-999! transition-transform duration-200 ease-in-out"
                 style={{
                     width: `${sidebarWidth}px`,
 
@@ -269,14 +269,17 @@ export default function DocsLayout({
                 }}
             >
                 {/* topbar */}
-                <div className="absolute top-0 left-0 flex flex-row items-center justify-between w-full h-16 p-4.5 md:pr-0 z-50 backdrop-blur-lg">
-                    {/* <ProgressiveBlur
-                        backgroundColor="var(--background)"
+                <div className="absolute top-0 left-0 flex flex-row items-center justify-between w-full h-16 p-4.5 md:pr-0 z-50">
+                    <ProgressiveBlur
+                        backgroundColor="transparent"
                         className="h-full! bottom-0"
                         blurAmount="10px"
-                    /> */}
+                    />
 
-                    <span className="text-lg font-medium text-foreground select-none z-10 px-1.5">
+                    <span
+                        className="text-lg font-medium text-foreground select-none z-50! px-1.5"
+                        style={{ zIndex: "99999 !important" }}
+                    >
                         {currentTree.name}
                     </span>
 
@@ -424,12 +427,12 @@ export default function DocsLayout({
                             : "",
                     }}
                 >
-                    {/* <ProgressiveBlur
+                    <ProgressiveBlur
                         backgroundColor="var(--background)"
-                        className={`h-full! w-full bottom-0 z-10`}
+                        className={`h-full! w-full! bottom-0 z-10`}
                         blurAmount="10px"
-                    /> */}
-                    <div className="w-full! h-full! relative flex flex-row items-center justify-between backdrop-blur-lg max-md:pl-4.5! max-lg:pr-4.5!">
+                    />
+                    <div className="w-full! h-full! relative flex flex-row items-center justify-between max-md:pl-4.5! max-lg:pr-4.5!">
                         <div
                             className="docs-sidebar-toggle flex flex-row items-center justify-start transition-transform duration-200 ease-in-out absolute z-90 max-md:translate-0! md:hidden"
                             style={{

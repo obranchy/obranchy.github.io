@@ -10,12 +10,12 @@ type NavbarProps = {
 
 export default function Navbar({ title = "Branchy" }: NavbarProps) {
     return (
-        <nav className="fixed top-0 left-1/2 -translate-x-1/2 w-full h-18 flex flex-row items-center justify-between p-4.5 lg:px-[20%] z-50 backdrop-blur-lg">
-            {/* <ProgressiveBlur
+        <nav className="fixed top-0 left-1/2 -translate-x-1/2 w-full h-18 flex flex-row items-center justify-between p-4.5 lg:px-[20%] z-50">
+            <ProgressiveBlur
                 backgroundColor="var(--background)"
                 className="h-[150%]! bottom-0"
                 blurAmount="10px"
-            /> */}
+            />
 
             <span className="text-lg font-medium text-foreground select-none z-10">
                 {title}

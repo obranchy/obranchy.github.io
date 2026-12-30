@@ -20,7 +20,7 @@ export function ProgressiveBlur({
 
     return (
         <div
-            className={`pointer-events-none absolute left-0  w-full select-none gradient-blur ${className} `}
+            className={`pointer-events-none absolute left-0  w-full select-none progressive-blur ${className} `}
             style={{
                 //[isTop ? "top" : "bottom"]: 0,
                 height,
@@ -40,8 +40,10 @@ export function ProgressiveBlur({
             <span></span>
             <span></span>
             <span></span>
-            <span></span>
-            <span></span>
+            <span
+                className="progressive-blur__shade"
+                style={{ backgroundColor }}
+            ></span>
         </div>
     );
 }
